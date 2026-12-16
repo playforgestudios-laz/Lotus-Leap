@@ -10,7 +10,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:linear-gradient(155deg,rgba(14,56,46,.76),rgba(10,42,46,.72) 55%,rgba(26,42,60,.76));--ink:#f2fff6;--soft:rgba(255,255,255,.13)}}
 :root[data-theme="dark"]{--card:linear-gradient(180deg,#18473a,#13332c);--ink:#f4fff6;--soft:rgba(255,255,255,.12)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#143;font-family:Fredoka,system-ui,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#143;font-family:Fredoka,"Noto Sans Devanagari","Noto Sans Arabic","Noto Sans JP","Noto Sans KR","Noto Sans SC",system-ui,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #hud{position:fixed;top:0;left:0;right:0;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 0;pointer-events:none;z-index:5}
 #hud>*{pointer-events:auto}
@@ -34,33 +34,34 @@ html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#143;fon
 .sk canvas{display:block;margin:0 auto;width:56px;height:64px}
 .ch{font-size:15px;padding:8px 12px}
 .on{border-color:#ff7eb6;background:#ffe0ef;color:#2b3a55}
-.play{margin-top:16px;width:100%;border:0;border-radius:22px;padding:14px;font:700 28px Fredoka,system-ui,sans-serif;color:#fff;background:linear-gradient(#ff8fc4,#ff6aa3);box-shadow:0 6px 0 #c94a85;cursor:pointer;animation:bn 1.6s ease-in-out infinite}
+.play{margin-top:16px;width:100%;border:0;border-radius:22px;padding:14px;font:700 28px Fredoka,"Noto Sans Devanagari","Noto Sans Arabic","Noto Sans JP","Noto Sans KR","Noto Sans SC",system-ui,sans-serif;color:#fff;background:linear-gradient(#ff8fc4,#ff6aa3);box-shadow:0 6px 0 #c94a85;cursor:pointer;animation:bn 1.6s ease-in-out infinite}
 .sec{background:#47d6a0;box-shadow:0 5px 0 #25a47a;font-size:22px;animation:none;margin-top:10px}
-.gift{margin-top:10px;border:0;border-radius:16px;padding:10px 14px;background:#ffc83d;color:#5a3b00;font:700 17px Fredoka,system-ui,sans-serif;cursor:pointer}
+.gift{margin-top:10px;border:0;border-radius:16px;padding:10px 14px;background:#ffc83d;color:#5a3b00;font:700 17px Fredoka,"Noto Sans Devanagari","Noto Sans Arabic","Noto Sans JP","Noto Sans KR","Noto Sans SC",system-ui,sans-serif;cursor:pointer}
 .big{font-size:56px;font-weight:700;line-height:1}
 @keyframes bn{50%{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.play{animation:none}}
+@media (max-width:420px){.tab{font-size:11px;padding:8px 2px}}
 @media (max-height:520px){.card h1{font-size:28px}.card{padding:12px 16px}.play{padding:8px;font-size:22px;margin-top:8px}}
 .ico{width:1em;height:1em;vertical-align:-.14em;display:inline-block}
 .coin-ic{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff4a8,#ffc83d 55%,#d98a00);border:2px solid #b56c00;color:#7a4400;font-size:.82em;font-weight:700;line-height:1;vertical-align:-.12em;box-shadow:inset 0 -1px 0 rgba(0,0,0,.15)}
 .coin-ic::after{content:'$'}
 .ht-empty{opacity:.28;filter:grayscale(1)}
 .lg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:14px}
-.lg-btn{display:flex;align-items:center;gap:10px;background:var(--soft);color:var(--ink);border:3px solid transparent;border-radius:16px;padding:10px 12px;font:600 16px Fredoka,system-ui,sans-serif;cursor:pointer;text-align:left}
+.lg-btn{display:flex;align-items:center;gap:10px;background:var(--soft);color:var(--ink);border:3px solid transparent;border-radius:16px;padding:10px 12px;font:600 16px Fredoka,"Noto Sans Devanagari","Noto Sans Arabic","Noto Sans JP","Noto Sans KR","Noto Sans SC",system-ui,sans-serif;cursor:pointer;text-align:start}
 .lg-btn:hover,.lg-btn.on{border-color:#ff7eb6;background:#ffe0ef;color:#2b3a55}
 .lg-btn svg{width:30px;height:21px;border-radius:4px;flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.lang-chip{position:absolute;top:14px;right:14px;background:var(--soft);color:var(--ink);border:0;border-radius:999px;padding:5px 10px;font:600 13px Fredoka,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.lang-chip{position:absolute;top:14px;right:14px;background:var(--soft);color:var(--ink);border:0;border-radius:999px;padding:5px 10px;font:600 13px Fredoka,"Noto Sans Devanagari","Noto Sans Arabic","Noto Sans JP","Noto Sans KR","Noto Sans SC",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .lang-chip svg{width:20px;height:14px;border-radius:3px}
 .card{position:relative}
-.ibtn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:0;background:#58b8ff;color:#fff;font:700 12px Fredoka,system-ui,sans-serif;cursor:pointer;vertical-align:1px;margin-left:4px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:0;background:#58b8ff;color:#fff;font:700 12px Fredoka,"Noto Sans Devanagari","Noto Sans Arabic","Noto Sans JP","Noto Sans KR","Noto Sans SC",system-ui,sans-serif;cursor:pointer;vertical-align:1px;margin-left:4px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .ibtn:active{transform:scale(.92)}
-.ach-info{margin-top:8px;background:var(--soft);border-radius:14px;padding:8px 10px;text-align:left;font-size:12px;line-height:1.45}
+.ach-info{margin-top:8px;background:var(--soft);border-radius:14px;padding:8px 10px;text-align:start;font-size:12px;line-height:1.45}
 .ach-info div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 12px;background:var(--soft);padding:5px;border-radius:18px}
-.tab{border:0;background:transparent;color:var(--ink);font:600 13px Fredoka,system-ui,sans-serif;padding:8px 4px;border-radius:14px;cursor:pointer;opacity:.75;transition:background .15s,opacity .15s}
+.tab{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:transparent;color:var(--ink);font:600 13px Fredoka,"Noto Sans Devanagari","Noto Sans Arabic","Noto Sans JP","Noto Sans KR","Noto Sans SC",system-ui,sans-serif;padding:8px 4px;border-radius:14px;cursor:pointer;opacity:.75;transition:background .15s,opacity .15s}
 .tab.on{background:var(--card);opacity:1;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .pane{min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-.ach-list{display:grid;grid-template-columns:1fr;gap:6px;text-align:left;max-height:190px;overflow:auto;padding-right:2px}
+.ach-list{display:grid;grid-template-columns:1fr;gap:6px;text-align:start;max-height:190px;overflow:auto;padding-right:2px}
 .ach-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border:2px solid transparent;border-radius:14px;padding:7px 10px;font-size:13px}
 .ach-item.on{border-color:#ff7eb6;background:#ffe0ef;color:#2b3a55}
 .ach-item small{display:block;font-size:11px;opacity:.75;font-weight:500}
@@ -111,11 +112,11 @@ html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#143;fon
 <div class="ov hide" id="ward-ov" style="z-index:15"><div class="card" style="max-width:520px;padding:16px">
  <h1 id="wd-title" style="font-size:25px;margin-bottom:8px">Frog Dressing Room</h1>
  <div style="position:relative;border-radius:20px;overflow:hidden;border:2px solid rgba(110,224,128,.6);margin-bottom:10px;background:linear-gradient(#5cc9f5,#c9f2ff 52%,#2ca8b8 53%,#156b7a)">
-  <canvas id="wd-cvs" width="460" height="210" style="width:100%;height:175px;display:block;cursor:pointer"></canvas>
+  <canvas id="wd-cvs" width="460" height="210" style="width:100%;max-height:34vh;aspect-ratio:460/210;object-fit:contain;display:block;cursor:pointer"></canvas>
   <button id="wd-snap" class="ch" style="position:absolute;bottom:8px;right:8px;background:rgba(255,255,255,.92);color:#2b3a55;font-size:13px;padding:6px 12px;box-shadow:0 3px 0 rgba(0,0,0,.18)">📸 Snapshot &amp; Share</button>
   <div id="wd-msg" class="hide" style="position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#ffd45a;color:#4a2c00;font-weight:700;font-size:12px;padding:4px 12px;border-radius:99px"></div>
  </div>
- <div id="wd-lists" style="display:flex;flex-direction:column;gap:8px;max-height:200px;overflow:auto;text-align:left;padding-right:2px"></div>
+ <div id="wd-lists" style="display:flex;flex-direction:column;gap:8px;max-height:200px;overflow:auto;text-align:start;padding-right:2px"></div>
  <button class="play" id="wd-close" style="margin-top:10px;padding:10px;font-size:20px">OK</button>
 </div></div>
 <div class="ov hide" id="lang-ov"><div class="card">
@@ -127,44 +128,44 @@ html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#143;fon
 const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d');
 const S={best:0,bestPad:0,zBest:0,zBestPad:0,coins:0,owned:[0,1],skin:1,hats:[0],hat:0,outfits:[0],outfit:0,jewels:[0],jewel:0,zen:false,ghost:false,bestRun:[],zBestRun:[],scene:0,sceneAuto:true,snd:1,gift:'',trails:[0],trail:0,lang:'',ach:[],bugs:0,dflips:0,dm:{d:'',p:[0,0,0],c:0}};
 try{Object.assign(S,JSON.parse(localStorage.getItem('lotusleap_unlocked')||'{}'))}catch(e){}
-S.owned=[0,1,2,3,4];S.hats=[0,1,2,3,4];S.outfits=[0,1,2,3,4,5,6,7,8];S.jewels=[0,1,2,3];S.trails=[0,1,2,3];S.ach=['first10','streak5','night','bug5','rich','dolphin'];if(S.coins<99999)S.coins=99999;if(S.hat==null)S.hat=0;if(S.zen==null)S.zen=false;if(S.ghost==null)S.ghost=false;if(!Array.isArray(S.bestRun))S.bestRun=[];if(!Array.isArray(S.zBestRun))S.zBestRun=[];if(S.zBest==null)S.zBest=0;if(S.zBestPad==null)S.zBestPad=0;if(!S.dm||S.dm.d!=new Date().toDateString())S.dm={d:new Date().toDateString(),p:[0,0,0],c:0};
-const save=()=>{try{localStorage.setItem('lotusleap_unlocked',JSON.stringify(S))}catch(e){}};
+S.owned=[0,1,2,3,4];S.hats=[0,1,2,3,4];S.outfits=[0,1,2,3,4,5,6,7,8];S.jewels=[0,1,2,3];S.trails=[0,1,2,3];if(!Array.isArray(S.ach))S.ach=[];if(S.coins<99999)S.coins=99999;if(S.hat==null)S.hat=0;if(S.outfit==null)S.outfit=0;if(S.jewel==null)S.jewel=0;if(S.best==null)S.best=0;if(S.bestPad==null)S.bestPad=0;if(S.zen==null)S.zen=false;if(S.ghost==null)S.ghost=false;if(!Array.isArray(S.bestRun))S.bestRun=[];if(!Array.isArray(S.zBestRun))S.zBestRun=[];if(S.zBest==null)S.zBest=0;if(S.zBestPad==null)S.zBestPad=0;if(!S.dm||S.dm.d!=new Date().toDateString())S.dm={d:new Date().toDateString(),p:[0,0,0],c:0};
+const save=()=>{if(window.__reset)return;try{localStorage.setItem('lotusleap_unlocked',JSON.stringify(S))}catch(e){try{const slim=Object.assign({},S,{bestRun:[],zBestRun:[]});localStorage.setItem('lotusleap_unlocked',JSON.stringify(slim))}catch(e2){}}};addEventListener('pagehide',save);
 const curBest=()=>S.zen?(S.zBest||0):S.best,curBestPad=()=>S.zen?(S.zBestPad||0):S.bestPad;
 const FLAGS={
- en:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#b22234"/><path d="M0 3h30M0 7h30M0 11h30M0 15h30M0 19h30" stroke="#fff" stroke-width="1.6"/><rect width="13" height="11" fill="#3c3b6e"/></svg>',
+ en:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#3b7de0"/><circle cx="15" cy="10" r="6.5" fill="none" stroke="#fff" stroke-width="1.3"/><ellipse cx="15" cy="10" rx="2.8" ry="6.5" fill="none" stroke="#fff" stroke-width="1"/><path d="M8.5 10h13" stroke="#fff" stroke-width="1"/></svg>',
  hi:'<svg viewBox="0 0 30 20"><rect width="30" height="6.7" fill="#ff9933"/><rect y="6.7" width="30" height="6.6" fill="#fff"/><rect y="13.3" width="30" height="6.7" fill="#138808"/><circle cx="15" cy="10" r="2.4" fill="none" stroke="#000080" stroke-width="1"/></svg>',
  es:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg>',
  fr:'<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/></svg>',
  ja:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5.5" fill="#bc002d"/></svg>',
  de:'<svg viewBox="0 0 30 20"><rect width="30" height="6.7" fill="#000"/><rect y="6.7" width="30" height="6.6" fill="#dd0000"/><rect y="13.3" width="30" height="6.7" fill="#ffce00"/></svg>',
  pt:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#009b3a"/><polygon points="15,2 27,10 15,18 3,10" fill="#fedf00"/><circle cx="15" cy="10" r="4.2" fill="#002776"/></svg>',
- zh:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#de2910"/><polygon points="6,3 7,6 10,6 7.5,7.8 8.5,10.5 6,8.8 3.5,10.5 4.5,7.8 2,6 5,6" fill="#ffde00"/></svg>',
+ zh:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#de2910"/><polygon points="6.0,3.1 6.8,5.4 9.2,5.4 7.2,6.9 8.0,9.3 6.0,7.8 4.0,9.3 4.8,6.9 2.8,5.4 5.2,5.4" fill="#ffde00"/><polygon points="11.5,1.5 11.7,2.3 12.5,2.3 11.9,2.7 12.1,3.5 11.5,3.0 10.9,3.5 11.1,2.7 10.5,2.3 11.3,2.3" fill="#ffde00"/><polygon points="13.5,4.1 13.7,4.9 14.5,4.9 13.9,5.3 14.1,6.1 13.5,5.6 12.9,6.1 13.1,5.3 12.5,4.9 13.3,4.9" fill="#ffde00"/><polygon points="13.5,7.3 13.7,8.1 14.5,8.1 13.9,8.5 14.1,9.3 13.5,8.8 12.9,9.3 13.1,8.5 12.5,8.1 13.3,8.1" fill="#ffde00"/><polygon points="11.5,9.9 11.7,10.7 12.5,10.7 11.9,11.1 12.1,11.9 11.5,11.4 10.9,11.9 11.1,11.1 10.5,10.7 11.3,10.7" fill="#ffde00"/></svg>',
  ko:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M15 5a5 5 0 0 1 0 10a2.5 2.5 0 0 1 0-5a2.5 2.5 0 0 0 0-5z" fill="#cd2e3a"/><path d="M15 15a5 5 0 0 1 0-10a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 0 0 5z" fill="#0047a0"/></svg>',
  it:'<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg>',
- ar:'<svg viewBox="0 0 30 20"><rect width="30" height="6.7" fill="#00732f"/><rect y="6.7" width="30" height="6.6" fill="#fff"/><rect y="13.3" width="30" height="6.7" fill="#000"/><rect width="8" height="20" fill="#ff0000"/></svg>',
+ ar:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#1f8a6a"/><text x="15" y="15.5" font-size="14" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700">ع</text></svg>',
  ru:'<svg viewBox="0 0 30 20"><rect width="30" height="6.7" fill="#fff"/><rect y="6.7" width="30" height="6.6" fill="#0039a6"/><rect y="13.3" width="30" height="6.7" fill="#d52b1e"/></svg>'
 };
 const LANGS={
  en:{name:'English',sub:'Hop across the pond and make a splash of fun!',frog:'Pick your frog',pond:'Pick your pond',trail:'Pick your trail',gift:'🎁 Daily gift: +10 coins!',play:'Play!',resume:'Resume!',restart:'Restart',best:'Best',hint:'Tap anywhere to leap!',ysc:'Your score',coinsWon:'Coins won',again:'Play again',toMenu:'Frogs & ponds',revive:'❤️ Revive (+1) — ',auto:'🔄 Auto',
   skins:['Leafy','Rosie','Bluey','Goldie','Lilac'],scenes:['Sunny Day','Sunset','Twilight','Candy Dream','Cherry Blossom','Misty Bamboo','Autumn Maple','Crystal Glacier','Deep Jungle'],trails:['Classic','Rainbow','Starlight','Sakura'],
-  perf:['Perfect!','Wow!','Super!','Amazing!'],good:['Nice!','Good hop!','Yay!'],lotus:'Lotus bonus!',superLeap:'Super Leap! +5',hooray:'Hooray! ',tooShort:'Too short! Try again',oops:'Oops! Splash!',splash:'Splash!',newBest:'New best!',greatTry:'Great try!',unlockTip:'🎉 You can unlock ',inMenu:' in the menu!',bestMsg:'🏆 New best score!',encourage:'Every hop makes you better!',need:'Need '},
- hi:{name:'हिन्दी',sub:'तालाब में छलांग लगाएं और मज़े करें!',frog:'अपना मेंढक चुनें',pond:'अपना तालाब चुनें',trail:'अपना ट्रेल चुनें',gift:'🎁 दैनिक उपहार: +10 सिक्के!',play:'खेलें!',resume:'जारी रखें!',restart:'फिर से शुरू करें',best:'सर्वश्रेष्ठ',hint:'छलांग लगाने के लिए कहीं भी टैप करें!',ysc:'आपका स्कोर',coinsWon:'मिले सिक्के',again:'फिर से खेलें',toMenu:'मेंढक और तालाब',revive:'❤️ जीवन (+1) — ',auto:'🔄 ऑटो',
+  perf:['Perfect!','Wow!','Super!','Amazing!'],good:['Nice!','Good hop!','Yay!'],lotus:'Lotus bonus!',superLeap:'Super Leap! +5',hooray:'Hooray! ',tooShort:'Too short! Try again',oops:'Oops! Splash!',splash:'Splash!',newBest:'New best!',greatTry:'Great try!',unlockTip:'🎉 You can unlock ',inMenu:' in the menu!',bestMsg:'🏆 New best score!',encourage:'Every hop makes you better!',need:'Need ',needA:' more'},
+ hi:{name:'हिन्दी',sub:'तालाब में छलांग लगाएं और मज़े करें!',frog:'अपना मेंढक चुनें',pond:'अपना तालाब चुनें',trail:'अपना ट्रेल चुनें',gift:'🎁 दैनिक उपहार: +10 सिक्के!',play:'खेलें!',resume:'जारी रखें!',restart:'फिर से शुरू करें',best:'सर्वश्रेष्ठ',hint:'छलांग लगाने के लिए कहीं भी टैप करें!',ysc:'आपका स्कोर',coinsWon:'मिले सिक्के',again:'फिर से खेलें',toMenu:'मेंढक और तालाब',revive:'❤️ दोबारा जीवन (+1) — ',auto:'🔄 ऑटो',
   skins:['लीफी','रोज़ी','ब्लूई','गोल्डी','लाइलैक'],scenes:['धूप का दिन','सूर्यास्त','संध्या','कैंडी ड्रीम','चेरी ब्लॉसम','धुंधला बांस','पतझड़ मेपल','बर्फीला ग्लेशियर','गहरा जंगल'],trails:['क्लासिक','इंद्रधनुष','स्टारलाइट','सकुरा'],
-  perf:['परफेक्ट!','वाह!','सुपर!','कमाल!'],good:['बढ़िया!','अच्छी छलांग!','शाबाश!'],lotus:'कमल बोनस!',superLeap:'सुपर लीप! +5',hooray:'हुर्रे! ',tooShort:'बहुत छोटा! फिर कोशिश करें',oops:'ओह! छपाक!',splash:'छपाक!',newBest:'नया रिकॉर्ड!',greatTry:'अच्छी कोशिश!',unlockTip:'🎉 आप अनलॉक कर सकते हैं: ',inMenu:'',bestMsg:'🏆 नया सर्वश्रेष्ठ स्कोर!',encourage:'हर छलांग आपको बेहतर बनाती है!',need:'चाहिए '},
+  perf:['परफेक्ट!','वाह!','सुपर!','कमाल!'],good:['बढ़िया!','अच्छी छलांग!','शाबाश!'],lotus:'कमल बोनस!',superLeap:'सुपर लीप! +5',hooray:'हुर्रे! ',tooShort:'बहुत छोटा! फिर कोशिश करें',oops:'ओह! छपाक!',splash:'छपाक!',newBest:'नया रिकॉर्ड!',greatTry:'अच्छी कोशिश!',unlockTip:'🎉 आप अनलॉक कर सकते हैं: ',inMenu:'',bestMsg:'🏆 नया सर्वश्रेष्ठ स्कोर!',encourage:'हर छलांग आपको बेहतर बनाती है!',need:'',needA:' और चाहिए'},
  es:{name:'Español',sub:'¡Salta por el estanque y diviértete!',frog:'Elige tu rana',pond:'Elige tu estanque',trail:'Elige tu estela',gift:'🎁 Regalo diario: ¡+10 monedas!',play:'¡Jugar!',resume:'¡Continuar!',restart:'Reiniciar',best:'Mejor',hint:'¡Toca en cualquier lugar para saltar!',ysc:'Tu puntuación',coinsWon:'Monedas ganadas',again:'Jugar de nuevo',toMenu:'Ranas y estanques',revive:'❤️ Revivir (+1) — ',auto:'🔄 Auto',
-  skins:['Hoja','Rosita','Azul','Dorada','Lila'],scenes:['Día soleado','Atardecer','Crepúsculo','Sueño dulce','Flor de Cerezo','Bambú Brumoso','Arce Otoñal','Glaciar Cristal','Selva Profunda'],trails:['Clásico','Arcoíris','Estrellas','Sakura'],
+  skins:['Hoja','Rosita','Azul','Dorada','Lila'],scenes:['Día soleado','Atardecer','Crepúsculo','Sueño dulce','Flor de Cerezo','Bambú Brumoso','Arce Otoñal','Glaciar de Cristal','Selva Profunda'],trails:['Clásico','Arcoíris','Estrellas','Sakura'],
   perf:['¡Perfecto!','¡Guau!','¡Súper!','¡Increíble!'],good:['¡Bien!','¡Buen salto!','¡Genial!'],lotus:'¡Bono de loto!',superLeap:'¡Súper salto! +5',hooray:'¡Hurra! ',tooShort:'¡Muy corto! Intenta otra vez',oops:'¡Ups! ¡Chapuzón!',splash:'¡Chapuzón!',newBest:'¡Nuevo récord!',greatTry:'¡Buen intento!',unlockTip:'🎉 Puedes desbloquear ',inMenu:' en el menú!',bestMsg:'🏆 ¡Nueva mejor puntuación!',encourage:'¡Cada salto te hace mejor!',need:'Faltan '},
  fr:{name:'Français',sub:'Saute à travers l’étang et amuse-toi !',frog:'Choisis ta grenouille',pond:'Choisis ton étang',trail:'Choisis ta traînée',gift:'🎁 Cadeau du jour : +10 pièces !',play:'Jouer !',resume:'Reprendre !',restart:'Recommencer',best:'Record',hint:'Touche n’importe où pour sauter !',ysc:'Ton score',coinsWon:'Pièces gagnées',again:'Rejouer',toMenu:'Grenouilles & étangs',revive:'❤️ Revivre (+1) — ',auto:'🔄 Auto',
-  skins:['Feuille','Rosie','Bleue','Dorée','Lilas'],scenes:['Jour ensoleillé','Coucher de soleil','Crépuscule','Rêve sucré','Fleur de Cerisier','Bambou Brumeux','Érable Automne','Glacier Cristal','Jungle Profonde'],trails:['Classique','Arc-en-ciel','Étoiles','Sakura'],
+  skins:['Feuille','Rosie','Bleue','Dorée','Lilas'],scenes:['Jour ensoleillé','Coucher de soleil','Crépuscule','Rêve sucré','Cerisiers en fleurs','Bambou brumeux','Érable d’automne','Glacier de cristal','Jungle profonde'],trails:['Classique','Arc-en-ciel','Étoiles','Sakura'],
   perf:['Parfait !','Waouh !','Super !','Incroyable !'],good:['Bien !','Joli saut !','Youpi !'],lotus:'Bonus lotus !',superLeap:'Super saut ! +5',hooray:'Hourra ! ',tooShort:'Trop court ! Réessaie',oops:'Oups ! Plouf !',splash:'Plouf !',newBest:'Nouveau record !',greatTry:'Bel essai !',unlockTip:'🎉 Tu peux débloquer ',inMenu:' dans le menu !',bestMsg:'🏆 Nouveau meilleur score !',encourage:'Chaque saut te rend meilleur !',need:'Manque '},
  ja:{name:'日本語',sub:'池をぴょんと跳んで楽しもう！',frog:'カエルを選ぶ',pond:'池を選ぶ',trail:'トレイルを選ぶ',gift:'🎁 今日のギフト: +10 コイン！',play:'あそぶ！',resume:'つづける！',restart:'やり直す',best:'ベスト',hint:'タップしてジャンプ！',ysc:'スコア',coinsWon:'獲得コイン',again:'もう一回',toMenu:'カエルと池',revive:'❤️ 復活 (+1) — ',auto:'🔄 オート',
   skins:['リーフィー','ロージー','ブルーイ','ゴールディ','ライラック'],scenes:['晴れの日','夕焼け','トワイライト','キャンディ','桜の春','霧の竹林','紅葉の森','氷河の泉','深いジャングル'],trails:['クラシック','レインボー','スター','さくら'],
   perf:['パーフェクト！','すごい！','スーパー！','最高！'],good:['いいね！','ナイス！','やったね！'],lotus:'ロータスボーナス！',superLeap:'スーパージャンプ！ +5',hooray:'やったー！ ',tooShort:'短いよ！もう一回',oops:'おっと！ドボン！',splash:'ドボン！',newBest:'新記録！',greatTry:'おしい！',unlockTip:'🎉 メニューで解放できます: ',inMenu:'',bestMsg:'🏆 ハイスコア更新！',encourage:'跳ぶたびに上手くなるよ！',need:'あと '},
- de:{name:'Deutsch',sub:'Hüpfe über den Teich und hab Spaß!',frog:'Wähle deinen Frosch',pond:'Wähle deinen Teich',trail:'Wähle deine Spur',gift:'🎁 Tagesgeschenk: +10 Münzen!',play:'Spielen!',resume:'Weiter!',restart:'Neu starten',best:'Beste',hint:'Tippe irgendwo zum Springen!',ysc:'Dein Punktestand',coinsWon:'Münzen',again:'Nochmal spielen',toMenu:'Frösche & Teiche',revive:'❤️ Weiter (+1) — ',auto:'🔄 Auto',
+ de:{name:'Deutsch',sub:'Hüpfe über den Teich und hab Spaß!',frog:'Wähle deinen Frosch',pond:'Wähle deinen Teich',trail:'Wähle deine Spur',gift:'🎁 Tagesgeschenk: +10 Münzen!',play:'Spielen!',resume:'Weiter!',restart:'Neu starten',best:'Rekord',hint:'Tippe irgendwo zum Springen!',ysc:'Dein Punktestand',coinsWon:'Münzen',again:'Nochmal spielen',toMenu:'Frösche & Teiche',revive:'❤️ Wiederbeleben (+1) — ',auto:'🔄 Auto',
   skins:['Blatt','Rosie','Blau','Goldie','Flieder'],scenes:['Sonnentag','Sonnenuntergang','Dämmerung','Zuckertraum','Kirschblüte','Nebel-Bambus','Herbst-Ahorn','Kristall-Gletscher','Tiefer Dschungel'],trails:['Klassisch','Regenbogen','Sternenlicht','Sakura'],
-  perf:['Perfekt!','Wow!','Super!','Wahnsinn!'],good:['Schön!','Guter Sprung!','Juhu!'],lotus:'Lotus-Bonus!',superLeap:'Supersprung! +5',hooray:'Hurra! ',tooShort:'Zu kurz! Nochmal',oops:'Ups! Platsch!',splash:'Platsch!',newBest:'Neuer Rekord!',greatTry:'Guter Versuch!',unlockTip:'🎉 Freischaltbar im Menü: ',inMenu:'',bestMsg:'🏆 Neuer Bestwert!',encourage:'Jeder Sprung macht dich besser!',need:'Fehlen '},
+  perf:['Perfekt!','Wow!','Super!','Wahnsinn!'],good:['Schön!','Guter Sprung!','Juhu!'],lotus:'Lotus-Bonus!',superLeap:'Supersprung! +5',hooray:'Hurra! ',tooShort:'Zu kurz! Nochmal',oops:'Ups! Platsch!',splash:'Platsch!',newBest:'Neuer Rekord!',greatTry:'Guter Versuch!',unlockTip:'🎉 Freischaltbar im Menü: ',inMenu:'',bestMsg:'🏆 Neuer Bestwert!',encourage:'Jeder Sprung macht dich besser!',need:'Noch '},
  pt:{name:'Português',sub:'Salte pela lagoa e divirta-se muito!',frog:'Escolha seu sapo',pond:'Escolha sua lagoa',trail:'Escolha seu rastro',gift:'🎁 Presente diário: +10 moedas!',play:'Jogar!',resume:'Continuar!',restart:'Reiniciar',best:'Melhor',hint:'Toque em qualquer lugar para pular!',ysc:'Sua pontuação',coinsWon:'Moedas ganhas',again:'Jogar de novo',toMenu:'Sapos e lagoas',revive:'❤️ Reviver (+1) — ',auto:'🔄 Auto',
-  skins:['Folha','Rosie','Azul','Dourado','Lilás'],scenes:['Dia de Sol','Pôr do Sol','Crepúsculo','Sonho Doce','Flor de Cerejeira','Bambu Nebuloso','Bordo Outono','Geleira Cristal','Selva Profunda'],trails:['Clássico','Arco-íris','Estrelas','Sakura'],
+  skins:['Folha','Rosie','Azul','Dourado','Lilás'],scenes:['Dia de Sol','Pôr do Sol','Crepúsculo','Sonho Doce','Flor de Cerejeira','Bambu Nebuloso','Bordo de Outono','Geleira de Cristal','Selva Profunda'],trails:['Clássico','Arco-íris','Estrelas','Sakura'],
   perf:['Perfeito!','Uau!','Super!','Incrível!'],good:['Legal!','Bom salto!','Eba!'],lotus:'Bônus de lótus!',superLeap:'Super Salto! +5',hooray:'Viva! ',tooShort:'Curto demais! Tente de novo',oops:'Ops! Tchibum!',splash:'Tchibum!',newBest:'Novo recorde!',greatTry:'Boa tentativa!',unlockTip:'🎉 Você pode desbloquear ',inMenu:' no menu!',bestMsg:'🏆 Nova melhor pontuação!',encourage:'Cada salto te deixa melhor!',need:'Faltam '},
  zh:{name:'中文',sub:'在荷塘里跳跃，享受快乐时光！',frog:'选择你的青蛙',pond:'选择你的池塘',trail:'选择你的拖尾',gift:'🎁 每日礼物：+10 金币！',play:'开始游戏！',resume:'继续！',restart:'重新开始',best:'最高分',hint:'点击任意位置跳跃！',ysc:'你的得分',coinsWon:'获得金币',again:'再玩一次',toMenu:'青蛙与池塘',revive:'❤️ 复活 (+1) — ',auto:'🔄 自动',
   skins:['绿叶','粉粉','蓝宝','金宝','紫丁香'],scenes:['晴朗白天','日落黄昏','暮色夜晚','糖果梦境','樱花春色','迷雾竹林','秋日枫林','冰晶雪原','幽深丛林'],trails:['经典','彩虹','星光','樱花'],
@@ -173,7 +174,7 @@ const LANGS={
   skins:['리피','로지','블루이','골디','라일락'],scenes:['맑은 날','노을','황혼','캔디 드림','벚꽃 봄','안개 대나무','가을 단풍','수정 빙하','깊은 정글'],trails:['클래식','무지개','별빛','벚꽃'],
   perf:['완벽해요!','와우!','슈퍼!','대단해요!'],good:['좋아요!','좋은 점프!','야호!'],lotus:'연꽃 보너스!',superLeap:'슈퍼 점프! +5',hooray:'만세! ',tooShort:'너무 짧아요! 다시 해보세요',oops:'앗! 풍덩!',splash:'풍덩!',newBest:'신기록!',greatTry:'좋은 시도!',unlockTip:'🎉 메뉴에서 잠금 해제 가능: ',inMenu:'',bestMsg:'🏆 최고 점수 달성!',encourage:'점프할수록 더 잘하게 돼요!',need:'필요: '},
  it:{name:'Italiano',sub:'Salta nello stagno e divertiti!',frog:'Scegli la rana',pond:'Scegli lo stagno',trail:'Scegli la scia',gift:'🎁 Regalo del giorno: +10 monete!',play:'Gioca!',resume:'Riprendi!',restart:'Ricomincia',best:'Record',hint:'Tocca ovunque per saltare!',ysc:'Il tuo punteggio',coinsWon:'Monete vinte',again:'Gioca ancora',toMenu:'Rane e stagni',revive:'❤️ Rivivi (+1) — ',auto:'🔄 Auto',
-  skins:['Foglia','Rosie','Blu','Oro','Lilla'],scenes:['Giorno di Sole','Tramonto','Crepuscolo','Sogno Dolce','Fior di Ciliegio','Bambù Nebbioso','Acero Autunnale','Ghiacciaio','Giungla Profonda'],trails:['Classico','Arcobaleno','Stelle','Sakura'],
+  skins:['Foglia','Rosie','Blu','Oro','Lilla'],scenes:['Giorno di Sole','Tramonto','Crepuscolo','Sogno Dolce','Fior di Ciliegio','Bambù Nebbioso','Acero Autunnale','Ghiacciaio di Cristallo','Giungla Profonda'],trails:['Classico','Arcobaleno','Stelle','Sakura'],
   perf:['Perfetto!','Wow!','Super!','Incredibile!'],good:['Bene!','Bel salto!','Evviva!'],lotus:'Bonus loto!',superLeap:'Super Salto! +5',hooray:'Urrà! ',tooShort:'Troppo corto! Riprova',oops:'Ops! Splash!',splash:'Splash!',newBest:'Nuovo record!',greatTry:'Bel tentativo!',unlockTip:'🎉 Puoi sbloccare ',inMenu:' nel menu!',bestMsg:'🏆 Nuovo punteggio record!',encourage:'Ogni salto ti rende migliore!',need:'Mancano '},
  ar:{name:'العربية',sub:'اقفز عبر البركة واستمتع بالمرح!',frog:'اختر ضفدعك',pond:'اختر البركة',trail:'اختر الأثر',gift:'🎁 هدية يومية: +10 عملات!',play:'العب!',resume:'استمرار!',restart:'إعادة',best:'الأفضل',hint:'انقر في أي مكان للقفز!',ysc:'نتيجتك',coinsWon:'العملات المكتسبة',again:'العب مجدداً',toMenu:'الضفادع والبرك',revive:'❤️ إحياء (+1) — ',auto:'🔄 تلقائي',
   skins:['ليفي','روزي','بلوي','غولدي','ليلك'],scenes:['يوم مشمس','غروب','غسق','حلم الحلوى','أزهار الكرز','خيزران ضبابي','قيقب الخريف','نهر جليدي','أدغال عميقة'],trails:['كلاسيكي','قوس قزح','نجوم','ساكورا'],
@@ -185,7 +186,7 @@ const LANGS={
 const L=()=>LANGS[S.lang]||LANGS.en;
 const EXTRA_L={
  en:{title:'Lotus Leap',tabs:['Frogs','Ponds','Trails','Badges'],golden:'🌟 Golden x2!',shield:'Bubble Shield!',saved:'Bubble Saved!',ach:[['Pond Explorer','Reach score 10 in a run'],['Zen Master (5x)','5 Perfect jumps in a row'],['Night Hopper','Land a hop at Twilight'],['Bug Catcher (5)','Catch 5 mid-air bugs'],['Coin Hoarder (100)','Hold 100+ coins at once'],['Dolphin Friend','Trigger 5 dolphin flips']]},
- hi:{title:'कमल छलांग',tabs:['मेंढक','तालाब','ट्रेल','बैज'],golden:'🌟 सुनहरा x2!',shield:'बबल शील्ड!',saved:'बबल ने बचाया!',ach:[['तालाब खोजकर्ता','एक बार में 10 स्कोर करें'],['ज़ेन मास्टर (5x)','लगातार 5 परफेक्ट छलांग'],['रात्रि छलांग','संध्या में छलांग लगाएं'],['कीट पकड़क (5)','हवा में 5 कीट पकड़ें'],['सिक्का संग्रह (100)','100+ सिक्के जमा करें'],['डॉल्फ़िन मित्र','5 डॉल्फ़िन फ्लिप कराएं']]},
+ hi:{title:'कमल छलांग',tabs:['मेंढक','तालाब','ट्रेल','बैज'],golden:'🌟 सुनहरा x2!',shield:'बबल शील्ड!',saved:'बबल ने बचाया!',ach:[['तालाब खोजकर्ता','एक बार में 10 स्कोर करें'],['ज़ेन मास्टर (5x)','लगातार 5 परफेक्ट छलांग'],['रात्रि छलांग','संध्या में छलांग लगाएं'],['कीट पकड़ने वाला (5)','हवा में 5 कीट पकड़ें'],['सिक्का संग्रह (100)','100+ सिक्के जमा करें'],['डॉल्फ़िन मित्र','5 डॉल्फ़िन फ्लिप कराएं']]},
  es:{title:'Salto de Loto',tabs:['Ranas','Estanques','Estelas','Logros'],golden:'🌟 ¡Dorado x2!',shield:'¡Escudo Burbuja!',saved:'¡Burbuja Salvadora!',ach:[['Explorador','Alcanza 10 puntos'],['Maestro Zen (5x)','5 saltos perfectos seguidos'],['Saltador Nocturno','Salta en el Crepúsculo'],['Cazabichos (5)','Atrapa 5 insectos'],['Coleccionista (100)','Ten 100+ monedas'],['Amigo Delfín','Logra 5 saltos de delfín']]},
  fr:{title:'Saut du Lotus',tabs:['Grenouilles','Étangs','Traînées','Badges'],golden:'🌟 Doré x2 !',shield:'Bouclier Bulle !',saved:'Sauvé par la Bulle !',ach:[['Explorateur','Atteins 10 points'],['Maître Zen (5x)','5 sauts parfaits de suite'],['Sauteur de Nuit','Saute au Crépuscule'],['Chasseur (5)','Attrape 5 insectes'],['Riche (100)','Possède 100+ pièces'],['Ami Dauphin','Déclenche 5 sauts de dauphin']]},
  ja:{title:'ロータス・リープ',tabs:['カエル','池','トレイル','バッジ'],golden:'🌟 ゴールデン x2!',shield:'バブルシールド！',saved:'バブルでセーフ！',ach:[['池の探検家','スコア10を達成'],['禅マスター (5x)','5連続パーフェクト'],['ナイトホッパー','トワイライトで着地'],['虫取り名人 (5)','空中で5匹キャッチ'],['コイン長者 (100)','100コイン以上所持'],['イルカの友達','イルカのジャンプを5回']]},
@@ -225,20 +226,20 @@ const GUIDE_L={
  ko:{t:'연못 가이드',ok:'알겠어요!',items:[['🍃 → ←','산들바람','비, 꽃잎 또는 5점 이상에서 등장. 점프를 살짝 밀어줍니다 (점선에 표시).'],['🌟','황금 잎','점수와 코인 2배!'],['❄️','버블 잎','물 빠짐 1회 방어.'],['🏮','최고 등불','이전 최고 기록 잎을 표시합니다.'],['🔥','피버 (5연속 퍼펙트)','황금 빛과 코인 2배!'],['🐞','벌레와 버블','공중 벌레 (+3) 또는 버블 (+4).']]},
  it:{t:'Guida dello Stagno',ok:'Capito!',items:[['🍃 → ←','Brezza Leggera','Appare con Pioggia, Petali o da 5+ punti. Sposta di poco il salto (già nell’arco).'],['🌟','Foglia d’Oro','Raddoppia punti e monete.'],['❄️','Foglia Bolla','Protegge da 1 caduta in acqua.'],['🏮','Lanterna Record','Segna la foglia del tuo record.'],['🔥','Febbre (5x Perfetto)','Bagliore dorato e monete x2.'],['🐞','Insetti e Bolle','Insetti (+3) o bolle (+4).']]},
  ar:{t:'دليل البركة',ok:'فهمت!',items:[['🍃 → ←','نسيم لطيف','يظهر مع المطر أو البتلات أو عند 5+ نقاط. يدفع القفزة قليلاً (موضح في القوس).'],['🌟','ورقة ذهبية','نقاط وعملات مضاعفة.'],['❄️','ورقة الفقاعة','تحميك من السقوط في الماء مرة واحدة.'],['🏮','فانوس الرقم القياسي','يشير إلى ورقة أفضل نتيجة لك.'],['🔥','حمى (5x ممتاز)','توهج ذهبي وعملات x2.'],['🐞','الحشرات والفقاعات','حشرات (+3) أو فقاعات (+4).']]},
- ru:{t:'Гид по пруду',ok:'Понятно!',items:[['🍃 → ←','Лёгкий ветер','Появляется в дождь, лепестки или с 5+ очков. Слегка сдвигает прыжок (учтено в дуге).'],['🌟','Золотой лист','Удваивает очки и монеты.'],['❄️','Пузырь-лист','Спасает от 1 падения в воду.'],['🏮','Фонарь рекорда','Отмечает лист лучшего забега.'],['🔥','Лихорадка (5x Идеально)','Золотое сияние и x2 монет.'],['🐞','Жуки и пузыри','Жуки (+3) или пузыри (+4).']]}
+ ru:{t:'Гид по пруду',ok:'Понятно!',items:[['🍃 → ←','Лёгкий ветер','Появляется в дождь, при лепестках или с 5+ очков. Слегка сдвигает прыжок (учтено в дуге).'],['🌟','Золотой лист','Удваивает очки и монеты.'],['❄️','Пузырь-лист','Спасает от 1 падения в воду.'],['🏮','Фонарь рекорда','Отмечает лист лучшего забега.'],['🔥','Лихорадка (5x Идеально)','Золотое сияние и x2 монет.'],['🐞','Жуки и пузыри','Жуки (+3) или пузыри (+4).']]}
 };
 const LG=()=>GUIDE_L[S.lang]||GUIDE_L.en;
 const FEAT_L={
  en:{bounce:'Boing! +3',zen:'🧘 Zen Mode (No Game Over)',zenSave:'Soft splash! Try again',hats:['No Hat','Sunhat','Flower Crown','Cool Shades','Cozy Scarf']},
  hi:{bounce:'उछाल! +3',zen:'🧘 ज़ेन मोड (कोई हार नहीं)',zenSave:'हल्का छपाक! फिर कूदें',hats:['बिना टोपी','सनहैट','फूलों का ताज','चश्मा','गर्म मफलर']},
- es:{bounce:'¡Boing! +3',zen:'🧘 Modo Zen (Sin Fin)',zenSave:'¡Salpicón suave! Intenta',hats:['Sin Sombrero','Sombrero','Corona Floral','Gafas','Bufanda']},
- fr:{bounce:'Boing ! +3',zen:'🧘 Mode Zen (Sans Fin)',zenSave:'Doux plouf ! Réessaie',hats:['Sans Chapeau','Chapeau Paille','Couronne Fleurs','Lunettes','Écharpe']},
+ es:{bounce:'¡Boing! +3',zen:'🧘 Modo Zen (Sin Fin)',zenSave:'¡Salpicón suave! Intenta otra vez',hats:['Sin Sombrero','Sombrero de Sol','Corona Floral','Gafas','Bufanda']},
+ fr:{bounce:'Boing ! +3',zen:'🧘 Mode Zen (Sans Fin)',zenSave:'Doux plouf ! Réessaie',hats:['Sans Chapeau','Chapeau de paille','Couronne de fleurs','Lunettes','Écharpe']},
  ja:{bounce:'ぽよん！+3',zen:'🧘 禅モード（ゲームオーバーなし）',zenSave:'そっと着水！もう一回',hats:['なし','麦わら帽子','花かんむり','サングラス','マフラー']},
  de:{bounce:'Boing! +3',zen:'🧘 Zen-Modus (Endlos)',zenSave:'Sanfter Platscher! Nochmal',hats:['Kein Hut','Sonnenhut','Blumenkranz','Sonnenbrille','Schal']},
- pt:{bounce:'Boing! +3',zen:'🧘 Modo Zen (Sem Fim)',zenSave:'Tchibum leve! Tente de novo',hats:['Sem Chapéu','Chapéu Palha','Coroa Flores','Óculos','Cachecol']},
+ pt:{bounce:'Boing! +3',zen:'🧘 Modo Zen (Sem Fim)',zenSave:'Tchibum leve! Tente de novo',hats:['Sem Chapéu','Chapéu de Palha','Coroa de Flores','Óculos','Cachecol']},
  zh:{bounce:'弹跳！+3',zen:'🧘 禅意模式（无限畅玩）',zenSave:'轻轻落水！再来一次',hats:['无帽子','草帽','花环','墨镜','围巾']},
  ko:{bounce:'통통! +3',zen:'🧘 젠 모드 (무한 연습)',zenSave:'살짝 풍덩! 다시 해봐요',hats:['모자 없음','밀짚모자','화관','선글라스','목도리']},
- it:{bounce:'Boing! +3',zen:'🧘 Modo Zen (Senza Fine)',zenSave:'Tuffo dolce! Riprova',hats:['Nessuno','Cappello Paglia','Corona Fiori','Occhiali','Sciarpa']},
+ it:{bounce:'Boing! +3',zen:'🧘 Modo Zen (Senza Fine)',zenSave:'Tuffo dolce! Riprova',hats:['Nessuno','Cappello di Paglia','Corona di Fiori','Occhiali','Sciarpa']},
  ar:{bounce:'قفزة! +3',zen:'🧘 وضع الزن (بلا نهاية)',zenSave:'طرطشة لطيفة! حاول مجدداً',hats:['بلا قبعة','قبعة شمس','إكليل زهور','نظارة','وشاح']},
  ru:{bounce:'Прыг! +3',zen:'🧘 Дзен-режим (Без проигрыша)',zenSave:'Мягкий плюх! Попробуй ещё',hats:['Без шляпы','Шляпа','Венок','Очки','Шарф']}
 };
@@ -251,13 +252,15 @@ const ROT_L={
  ja:{t:'スマホを横向きにしてください',s:'ロータス・リープは横画面・フルスクリーンで遊べます！'},
  de:{t:'Bitte Handy drehen',s:'Lotussprung spielt sich am besten im Querformat-Vollbild!'},
  pt:{t:'Gire seu Celular',s:'Salto de Lótus é melhor no modo paisagem em tela cheia!'},
- zh:{t:'请横屏握持手机',s:'《荷塘跳跃》需要横屏全屏游玩！'},
+ zh:{t:'请将手机横过来',s:'《荷塘跳跃》需要横屏全屏游玩！'},
  ko:{t:'화면을 가로로 돌려주세요',s:'연꽃 점프는 가로 전체 화면에서 가장 잘 작동해요!'},
  it:{t:'Ruota il Telefono',s:'Salto del Loto si gioca in orizzontale a schermo intero!'},
  ar:{t:'يرجى تدوير الهاتف',s:'تُلعب قفزة اللوتس بالوضع الأفقي بملء الشاشة!'},
  ru:{t:'Поверните телефон',s:'Прыжок Лотоса работает в горизонтальном полноэкранном режиме!'}
 };
 const LR=()=>ROT_L[S.lang]||ROT_L.en;
+const HAS_FS=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ROT2={en:'Lotus Leap plays best in landscape mode!',hi:'कमल छलांग लैंडस्केप (आड़े) मोड में सबसे अच्छा चलता है!',es:'¡Salto de Loto se juega mejor en modo horizontal!',fr:'Saut du Lotus se joue mieux en mode paysage !',ja:'ロータス・リープは横画面で遊べます！',de:'Lotussprung spielt sich am besten im Querformat!',pt:'Salto de Lótus é melhor no modo paisagem!',zh:'《荷塘跳跃》需要横屏游玩！',ko:'연꽃 점프는 가로 화면에서 가장 잘 작동해요!',it:'Salto del Loto si gioca meglio in orizzontale!',ar:'تُلعب قفزة اللوتس بشكل أفضل بالوضع الأفقي!',ru:'Прыжок Лотоса лучше работает в горизонтальном режиме!'};
 const CONC_L={
  en:{geyser:'Geyser Boost!',rainbow:'🌈 Rainbow Stars!',star:'+5 ⭐',firefly:'✨ Firefly +5!'},
  hi:{geyser:'गीज़र उछाल!',rainbow:'🌈 इंद्रधनुष तारे!',star:'+5 ⭐',firefly:'✨ जुगनू +5!'},
@@ -285,7 +288,7 @@ const POW_L={
  pt:{mag:'🧲 Imã de Moedas!',luck:'🍀 Sorte x2!',slow:'❄️ Câmera Lenta!'},
  zh:{mag:'🧲 金币磁铁！',luck:'🍀 双倍幸运！',slow:'❄️ 舒缓慢动作！'},
  ko:{mag:'🧲 코인 자석!',luck:'🍀 행운 x2!',slow:'❄️ 슬로우 모션!'},
- it:{mag:'🧲 Calamita Monete!',luck:'🍀 Fortuna x2!',slow:'❄️ Rallenty!'},
+ it:{mag:'🧲 Calamita Monete!',luck:'🍀 Fortuna x2!',slow:'❄️ Rallentatore!'},
  ar:{mag:'🧲 مغناطيس العملات!',luck:'🍀 حظ x2!',slow:'❄️ حركة بطيئة!'},
  ru:{mag:'🧲 Магнит монет!',luck:'🍀 Удача x2!',slow:'❄️ Замедление!'}
 };
@@ -293,32 +296,49 @@ const LP=()=>POW_L[S.lang]||POW_L.en;
 const WARD_L={
  en:{btn:'👗 Dressing Room',title:'Frog Dressing Room',snap:'📸 Snapshot & Share',saved:'📸 Photo saved! Share it!',outfits:['No Outfit','Indian Saree','Sailor Uniform','Kawaii Dress','Cozy Scarf','Royal Lehenga','Princess Gown','Sakura Kimono','Fairy Dress'],hats:['No Hat','Sunhat','Flower Crown','Cool Shades','Kawaii Ears'],jewels:['No Jewelry','Gold Jhumkas','Nath & Bindi','Royal Bridal Set'],sec:['Frogs','Outfits','Hats','Jewelry']},
  hi:{btn:'👗 ड्रेसिंग रूम',title:'मेंढक ड्रेसिंग रूम',snap:'📸 फ़ोटो लें और शेयर करें',saved:'📸 फ़ोटो सेव हुई! शेयर करें!',outfits:['बिना पोशाक','भारतीय साड़ी','सेलर यूनिफ़ॉर्म','कवाई ड्रेस','गर्म मफलर','शाही लहंगा','प्रिंसेस गाउन','साकुरा किमोनो','परी ड्रेस'],hats:['बिना टोपी','सनहैट','फूलों का ताज','चश्मा','कवाई कान'],jewels:['बिना गहने','सोने के झुमके','नथ और बिंदी','शाही सेट'],sec:['मेंढक','पोशाक','टोपी','गहने']},
- es:{btn:'👗 Vestidor',title:'Vestidor de Rana',snap:'📸 Foto y Compartir',saved:'📸 ¡Foto guardada!',outfits:['Sin Ropa','Sari Indio','Uniforme Marinero','Vestido Kawaii','Bufanda','Lehenga Real','Vestido Princesa','Kimono Sakura','Vestido Hada'],hats:['Sin Sombrero','Sombrero','Corona Floral','Gafas','Orejas Kawaii'],jewels:['Sin Joyas','Aretes Jhumka','Nath y Bindi','Set Real'],sec:['Ranas','Ropa','Gorros','Joyas']},
- fr:{btn:'👗 Dressing',title:'Dressing Grenouille',snap:'📸 Photo & Partager',saved:'📸 Photo enregistrée !',outfits:['Aucune Tenue','Sari Indien','Uniforme Marin','Robe Kawaii','Écharpe','Lehenga Royal','Robe Princesse','Kimono Sakura','Robe Fée'],hats:['Sans Chapeau','Chapeau Paille','Couronne Fleurs','Lunettes','Oreilles Kawaii'],jewels:['Sans Bijoux','Boucles Jhumka','Nath & Bindi','Parure Royale'],sec:['Grenouilles','Tenues','Chapeaux','Bijoux']},
- ja:{btn:'👗 きせかえルーム',title:'カエルのきせかえ',snap:'📸 撮影＆シェア',saved:'📸 写真を保存しました！',outfits:['なし','インドのサリー','セーラー服','かわいいドレス','マフラー','豪華レヘンガ','プリンセスドレス','桜の着物','妖精ドレス'],hats:['なし','麦わら帽子','花かんむり','サングラス','ネコミミ'],jewels:['なし','金のジュムカ','ナス＆ビンディ','豪華セット'],sec:['カエル','ふく','ぼうし','アクセサリー']},
- de:{btn:'👗 Ankleide',title:'Frosch-Ankleide',snap:'📸 Foto & Teilen',saved:'📸 Foto gespeichert!',outfits:['Kein Outfit','Indischer Sari','Matrosen-Look','Kawaii-Kleid','Schal','Königs-Lehenga','Prinzessin-Kleid','Sakura-Kimono','Feen-Kleid'],hats:['Kein Hut','Sonnenhut','Blumenkranz','Sonnenbrille','Kawaii-Ohren'],jewels:['Kein Schmuck','Gold-Jhumkas','Nath & Bindi','Königs-Set'],sec:['Frösche','Outfits','Hüte','Schmuck']},
- pt:{btn:'👗 Camarim',title:'Camarim do Sapo',snap:'📸 Foto e Compartilhar',saved:'📸 Foto salva!',outfits:['Sem Roupa','Sari Indiano','Uniforme Marinheiro','Vestido Kawaii','Cachecol','Lehenga Real','Vestido Princesa','Kimono Sakura','Vestido Fada'],hats:['Sem Chapéu','Chapéu Palha','Coroa Flores','Óculos','Orelhas Kawaii'],jewels:['Sem Joias','Brincos Jhumka','Nath e Bindi','Kit Real'],sec:['Sapos','Roupas','Chapéus','Joias']},
+ es:{btn:'👗 Vestidor',title:'Vestidor de Rana',snap:'📸 Foto y Compartir',saved:'📸 ¡Foto guardada!',outfits:['Sin Atuendo','Sari Indio','Uniforme Marinero','Vestido Kawaii','Bufanda','Lehenga Real','Vestido Princesa','Kimono Sakura','Vestido Hada'],hats:['Sin Sombrero','Sombrero de Sol','Corona Floral','Gafas','Orejas Kawaii'],jewels:['Sin Joyas','Aretes Jhumka','Nath y Bindi','Set Real'],sec:['Ranas','Ropa','Sombreros','Joyas']},
+ fr:{btn:'👗 Dressing',title:'Dressing Grenouille',snap:'📸 Photo & Partager',saved:'📸 Photo enregistrée !',outfits:['Aucune Tenue','Sari Indien','Uniforme Marin','Robe Kawaii','Écharpe','Lehenga Royal','Robe Princesse','Kimono Sakura','Robe Fée'],hats:['Sans Chapeau','Chapeau de paille','Couronne de fleurs','Lunettes','Oreilles Kawaii'],jewels:['Sans Bijoux','Boucles Jhumka','Nath & Bindi','Parure Royale'],sec:['Grenouilles','Tenues','Chapeaux','Bijoux']},
+ ja:{btn:'👗 きせかえルーム',title:'カエルのきせかえ',snap:'📸 撮影＆シェア',saved:'📸 写真を保存しました！',outfits:['なし','インドのサリー','セーラー服','かわいいドレス','マフラー','豪華レヘンガ','プリンセスドレス','桜の着物','妖精ドレス'],hats:['なし','麦わら帽子','花かんむり','サングラス','ネコミミ'],jewels:['なし','金のジュムカ','ノーズリング＆ビンディ','豪華セット'],sec:['カエル','ふく','ぼうし','アクセサリー']},
+ de:{btn:'👗 Ankleide',title:'Frosch-Ankleide',snap:'📸 Foto & Teilen',saved:'📸 Foto gespeichert!',outfits:['Kein Outfit','Indischer Sari','Matrosen-Look','Kawaii-Kleid','Schal','Königliche Lehenga','Prinzessinnenkleid','Sakura-Kimono','Feen-Kleid'],hats:['Kein Hut','Sonnenhut','Blumenkranz','Sonnenbrille','Kawaii-Ohren'],jewels:['Kein Schmuck','Gold-Jhumkas','Nath & Bindi','Königs-Set'],sec:['Frösche','Outfits','Hüte','Schmuck']},
+ pt:{btn:'👗 Camarim',title:'Camarim do Sapo',snap:'📸 Foto e Compartilhar',saved:'📸 Foto salva!',outfits:['Nenhuma','Sari Indiano','Uniforme Marinheiro','Vestido Kawaii','Cachecol','Lehenga Real','Vestido Princesa','Kimono Sakura','Vestido Fada'],hats:['Sem Chapéu','Chapéu de Palha','Coroa de Flores','Óculos','Orelhas Kawaii'],jewels:['Sem Joias','Brincos Jhumka','Nath e Bindi','Kit Real'],sec:['Sapos','Roupas','Chapéus','Joias']},
  zh:{btn:'👗 换装间',title:'青蛙换装间',snap:'📸 拍照分享',saved:'📸 照片已保存！',outfits:['无服装','印度纱丽','水手服','可爱连衣裙','围巾','皇家舞裙','公主礼服','樱花和服','仙子花裙'],hats:['无帽子','草帽','花环','墨镜','萌猫耳'],jewels:['无饰品','金耳坠','鼻环与额饰','皇家套装'],sec:['青蛙','服装','帽子','首饰']},
  ko:{btn:'👗 드레스룸',title:'개구리 드레스룸',snap:'📸 사진 찍기 & 공유',saved:'📸 사진이 저장되었어요!',outfits:['기본','인도 사리','세일러복','카와이 드레스','목도리','로열 레헹가','프린세스 드레스','사쿠라 기모노','요정 드레스'],hats:['모자 없음','밀짚모자','화관','선글라스','고양이 귀'],jewels:['장신구 없음','금 줌카 귀걸이','코걸이 & 빈디','로열 세트'],sec:['개구리','의상','모자','장신구']},
- it:{btn:'👗 Camerino',title:'Camerino Rana',snap:'📸 Foto e Condividi',saved:'📸 Foto salvata!',outfits:['Nessuno','Sari Indiano','Divisa Marinaio','Abito Kawaii','Sciarpa','Lehenga Reale','Abito Principessa','Kimono Sakura','Abito Fata'],hats:['Nessuno','Cappello Paglia','Corona Fiori','Occhiali','Orecchie Kawaii'],jewels:['Nessuno','Orecchini Jhumka','Nath e Bindi','Set Reale'],sec:['Rane','Abiti','Cappelli','Gioielli']},
+ it:{btn:'👗 Camerino',title:'Camerino Rana',snap:'📸 Foto e Condividi',saved:'📸 Foto salvata!',outfits:['Nessuno','Sari Indiano','Divisa Marinaio','Abito Kawaii','Sciarpa','Lehenga Reale','Abito Principessa','Kimono Sakura','Abito Fata'],hats:['Nessuno','Cappello di Paglia','Corona di Fiori','Occhiali','Orecchie Kawaii'],jewels:['Nessuno','Orecchini Jhumka','Nath e Bindi','Set Reale'],sec:['Rane','Abiti','Cappelli','Gioielli']},
  ar:{btn:'👗 غرفة الملابس',title:'غرفة تبديل الضفدع',snap:'📸 صورة ومشاركة',saved:'📸 تم حفظ الصورة!',outfits:['بلا زي','ساري هندي','زي بحار','فستان كاواي','وشاح','ليهينجا ملكية','فستان أميرة','كيمونو ساكورا','فستان جنية'],hats:['بلا قبعة','قبعة شمس','إكليل زهور','نظارة','آذان لطيفة'],jewels:['بلا مجوهرات','أقراط جومكا','حلقة أنف وبندي','طقم ملكي'],sec:['الضفادع','الملابس','القبعات','المجوهرات']},
- ru:{btn:'👗 Примерочная',title:'Примерочная лягушки',snap:'📸 Снимок и Поделиться',saved:'📸 Фото сохранено!',outfits:['Без одежды','Индийское сари','Матроска','Каваи-платье','Шарф','Королевская лехенга','Платье принцессы','Кимоно сакура','Платье феи'],hats:['Без шляпы','Шляпа','Венок','Очки','Ушки'],jewels:['Без украшений','Серьги Джумка','Натх и Бинди','Королевский набор'],sec:['Лягушки','Одежда','Шляпы','Украшения']}
+ ru:{btn:'👗 Примерочная',title:'Примерочная лягушки',snap:'📸 Снимок и Поделиться',saved:'📸 Фото сохранено!',outfits:['Без наряда','Индийское сари','Матроска','Каваи-платье','Шарф','Королевская лехенга','Платье принцессы','Кимоно сакура','Платье феи'],hats:['Без шляпы','Шляпа','Венок','Очки','Ушки'],jewels:['Без украшений','Серьги Джумка','Натх и Бинди','Королевский набор'],sec:['Лягушки','Одежда','Шляпы','Украшения']}
 };
 const LWD=()=>WARD_L[S.lang]||WARD_L.en;
 
 
 const GHOST_L={en:'👻 Best-Run Ghost',hi:'👻 बेस्ट-रन घोस्ट',es:'👻 Fantasma Récord',fr:'👻 Fantôme Record',ja:'👻 ベストゴースト',de:'👻 Rekord-Geist',pt:'👻 Fantasma Recorde',zh:'👻 最佳幽灵',ko:'👻 최고 기록 고스트',it:'👻 Fantasma Record',ar:'👻 شبح أفضل جولة',ru:'👻 Призрак рекорда'};
 const LGH=()=>GHOST_L[S.lang]||GHOST_L.en;
+const UI_L={en:{w:'Weather',s:'Sound',g:'Pond Guide',f:'Fullscreen',m:'Menu',l:'Language',wind:'Gentle Breeze',wm:['Auto','Clear','Rain','Mist','Petals']},
+hi:{w:'मौसम',s:'ध्वनि',g:'तालाब गाइड',f:'फ़ुलस्क्रीन',m:'मेनू',l:'भाषा',wind:'हल्की हवा',wm:['ऑटो','साफ़','बारिश','धुंध','पंखुड़ियाँ']},
+es:{w:'Clima',s:'Sonido',g:'Guía del Estanque',f:'Pantalla completa',m:'Menú',l:'Idioma',wind:'Brisa Suave',wm:['Auto','Despejado','Lluvia','Niebla','Pétalos']},
+fr:{w:'Météo',s:'Son',g:'Guide de l’Étang',f:'Plein écran',m:'Menu',l:'Langue',wind:'Brise Douce',wm:['Auto','Dégagé','Pluie','Brume','Pétales']},
+ja:{w:'天気',s:'サウンド',g:'池ガイド',f:'全画面',m:'メニュー',l:'言語',wind:'そよ風',wm:['オート','晴れ','雨','霧','花びら']},
+de:{w:'Wetter',s:'Ton',g:'Teich-Guide',f:'Vollbild',m:'Menü',l:'Sprache',wind:'Sanfte Brise',wm:['Auto','Klar','Regen','Nebel','Blüten']},
+pt:{w:'Clima',s:'Som',g:'Guia da Lagoa',f:'Tela cheia',m:'Menu',l:'Idioma',wind:'Brisa Suave',wm:['Auto','Limpo','Chuva','Névoa','Pétalas']},
+zh:{w:'天气',s:'声音',g:'池塘指南',f:'全屏',m:'菜单',l:'语言',wind:'微风',wm:['自动','晴朗','下雨','薄雾','花瓣']},
+ko:{w:'날씨',s:'소리',g:'연못 가이드',f:'전체 화면',m:'메뉴',l:'언어',wind:'산들바람',wm:['자동','맑음','비','안개','꽃잎']},
+it:{w:'Meteo',s:'Suono',g:'Guida dello Stagno',f:'Schermo intero',m:'Menu',l:'Lingua',wind:'Brezza Leggera',wm:['Auto','Sereno','Pioggia','Nebbia','Petali']},
+ar:{w:'الطقس',s:'الصوت',g:'دليل البركة',f:'ملء الشاشة',m:'القائمة',l:'اللغة',wind:'نسيم لطيف',wm:['تلقائي','صافٍ','مطر','ضباب','بتلات']},
+ru:{w:'Погода',s:'Звук',g:'Гид по пруду',f:'Полный экран',m:'Меню',l:'Язык',wind:'Лёгкий ветер',wm:['Авто','Ясно','Дождь','Туман','Лепестки']}};
+const UI=()=>UI_L[S.lang]||UI_L.en;
+const needS=n=>{const l=L();return l.need+n+(l.needA||'')+' <span class="coin-ic"></span>'};
+function applyUI(){const u=UI(),rtl=S.lang=='ar';document.documentElement.lang=S.lang||'en';document.querySelectorAll('.card').forEach(c=>c.dir=rtl?'rtl':'ltr');
+ $('bw').setAttribute('aria-label',u.w);$('bsn').setAttribute('aria-label',u.s);$('bi').setAttribute('aria-label',u.g);$('bfs').setAttribute('aria-label',u.f);$('bfs').title=u.f;$('bm').setAttribute('aria-label',u.m);$('blg').setAttribute('aria-label',u.l);$('wd').title=u.wind;
+ if(!HAS_FS)$('bfs').classList.add('hide');setWBtn()}
 
 
 
 const isTouch=()=>matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<620;
 function enterFS(){try{const el=document.documentElement;const r=el.requestFullscreen||el.webkitRequestFullscreen;if(r&&!document.fullscreenElement){const p=r.call(el);if(p&&p.then)p.then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}else if(screen.orientation&&screen.orientation.lock){screen.orientation.lock('landscape').catch(()=>{})}}catch(e){}}
-function checkRot(){const o=$('rot-ov');if(!o)return;const show=!!S.lang&&$('lang-ov').classList.contains('hide')&&isTouch()&&innerHeight>innerWidth;o.classList.toggle('hide',!show);if(show){const lr=LR();$('rt-t').textContent=lr.t;$('rt-s').textContent=lr.s;if(st=='ready'||st=='jump')paused=true}}
+function checkRot(){const o=$('rot-ov');if(!o)return;const show=!!S.lang&&$('lang-ov').classList.contains('hide')&&isTouch()&&innerHeight>innerWidth;o.classList.toggle('hide',!show);if(show){const lr=LR();$('rt-t').textContent=lr.t;$('rt-s').textContent=HAS_FS?lr.s:(ROT2[S.lang]||ROT2.en)}}
 
 
 
-function applyLang(){const l=L();
+function applyLang(){const l=L();applyUI();
  const le=LE();$('t-title').textContent=le.title;document.title=le.title;
  $('tb0').textContent='🐸 '+le.tabs[0];
  $('tb1').innerHTML='<svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="9" ry="5" fill="#4cbf62"/><path d="M12 6c2.5 3.5 3.5 6 0 10-3.5-4-2.5-6.5 0-10z" fill="#ff7eb6"/></svg> '+le.tabs[1];
@@ -530,7 +550,7 @@ let W,H,DPR,WY,BY,bg,fs,sceneBlend=1,prevScene=0;
 const bgc=document.createElement('canvas'),bgPrev=document.createElement('canvas');
 const bCvs=document.createElement('canvas');bCvs.width=256;bCvs.height=128;let bCvsIdx=-1;
 const wGlints=[...Array(24)].map(()=>({x:Math.random(),y:Math.random(),ph:Math.random()*6,sp:.7+Math.random()*1.2}));
-let grass=[];
+let grass=[],grassKey='';
 function buildGrass(){grass=[];const step=W<600?6:5;for(let x=-8;x<W+12;x+=step){const ho=Math.sin(x*.018+.8)*4,rl=Math.random(),tr=rl>.88,cl=!tr&&rl>.8;
  grass.push({x:x+(Math.random()-.5)*3,y:BY+ho+(Math.random()*8-5),h:tr?34+Math.random()*32:14+Math.random()*20,w:tr?2.6:1.4+Math.random()*1.3,
   bl:(Math.random()-.4)*5,fl:tr?1.4:.7+Math.random()*.6,ph:Math.random()*6,tn:Math.random(),tr,cl})}}
@@ -554,7 +574,7 @@ function buildBg(fade=false){
  c.fillStyle=rf;c.fillRect(0,BY,W,H-BY);
 
  const ms=c.createLinearGradient(0,BY-8,0,BY+26);ms.addColorStop(0,'rgba(255,255,255,0)');ms.addColorStop(.35,'rgba(215,250,238,.14)');ms.addColorStop(1,'rgba(255,255,255,0)');
- c.fillStyle=ms;c.fillRect(0,BY-8,W,34);buildGrass()}
+ c.fillStyle=ms;c.fillRect(0,BY-8,W,34);{const gk=W+'x'+H;if(gk!=grassKey||!grass.length){grassKey=gk;buildGrass()}}}
 function rs(){W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,2);cv.width=W*DPR;cv.height=H*DPR;WY=H*.64;BY=H*.26;fs=W<520?.62:.8;buildBg();pads.forEach(p=>p.y=WY+p.oy);const minPY=H*.29;
  fishFams.forEach((f,i)=>f.y=Math.min(H-45,minPY+35+(i%3)*Math.max(35,(H-minPY)*.22)));
  dolphs.forEach((d,i)=>d.y=Math.min(H-60,minPY+28+i*48));
@@ -688,7 +708,7 @@ function dmProg(idx,val,isMax=false){if(S.dm.d!=new Date().toDateString())S.dm={
  const tgt=[2,15,3];if(!S.dm.c&&S.dm.p[0]>=tgt[0]&&S.dm.p[1]>=tgt[1]&&S.dm.p[2]>=tgt[2]){S.dm.c=1;S.coins+=25;earned+=25;say(fx,fy-105,LD().chest,'#ffc83d');burst(fx,fy-70,30,CONF)}save()}
 function newGame(){pads=[];rip=[];par=[];txt=[];bugs=[];cbubs=[];geysers=[];starCoins=[];gflies=[];shootStars=[];spotT=0;magT=0;luckT=0;slowT=0;koiSwirl=0;lastTen=0;lastBiomeTen=0;idleT=0;happyT=0;runT=0;recT=0;curRun=[[0,Math.round(fx),Math.round(fy)]];hasShield=false;let x=Math.max(130,W*.22);
  for(let i=0;i<8;i++){pads.push(mkPad(x,i));if(i>0)spawnBug(pads[i-1].x,x);x+=120*(W<520?.8:1)+Math.random()*(maxJ()*.72-100)}
- cur=0;goalPad=curBestPad();sc=0;cmb=0;hearts=3;earned=0;revives=0;pspd=.25;pph=0;landed=0;fx=pads[0].x;fy=pads[0].y-4;tadpole.x=fx-46;tadpole.y=WY+18;tadpole.heart=0;tcam=cam=pads[0].x-W*.25;hud()}
+ cur=0;goalPad=curBestPad();sc=0;cmb=0;hearts=3;earned=0;revives=0;pspd=.25;pph=0;landed=0;fx=pads[0].x;fy=pads[0].y-4;tadpole.x=fx-46;tadpole.y=WY+18;tadpole.heart=0;tcam=cam=pads[0].x-W*.25;if(S.sceneAuto&&S.scene!=AUTO_BIOMES[0]){prevScene=S.scene;S.scene=AUTO_BIOMES[0];buildBg(true)}hud()}
 function hud(){$('sc').textContent=sc;$('bs').textContent=curBest();$('co').textContent=S.coins;$('ht').innerHTML=S.zen?'❤️ ∞':'❤️'.repeat(hearts)+'<span class="ht-empty">❤️</span>'.repeat(3-hearts);const sk=$('stk');if(cmb>=2){sk.classList.remove('hide');sk.textContent=cmb>=5?LD().fever:'🔥 '+cmb+'x';sk.style.background=cmb>=5?'linear-gradient(135deg,#ffd45a,#ff8fc4)':'rgba(255,255,255,.88)'}else{sk.classList.add('hide')}}
 const ring=(x,y,m,c)=>rip.push({x,y,r:8,m,a:.8,c});
 function burst(x,y,n,cols){for(let i=0;i<n;i++){const a=Math.random()*7;par.push({x,y,vx:Math.cos(a)*(1+Math.random()*3.5),vy:Math.sin(a)*(1+Math.random()*3.5)-3,l:1,c:cols[i%cols.length],r:2+Math.random()*3})}}
@@ -713,12 +733,14 @@ const TR=[
 ];
 
 function jump(){if(st!='ready')return;idleT=0;au();const d=minJ()+pv*(maxJ()-minJ())+windPx;jx0=fx;jy0=fy;jx1=fx+d;jy1=WY-6;jp=0;jd=.48+pv*.22;jh=75+pv*95;st='jump';pads[cur].wob=1;ring(fx,pads[cur].y,54,'#fff');tone(300+pv*150,.2,'sine',.2,900);croak();$('hint').classList.add('hide')}
+function milestone(prev){if(sc>0&&Math.floor(sc/10)>Math.floor(prev/10)){const l=L();say(fx,fy-80,l.hooray+Math.floor(sc/10)*10+'!','#ff7eb6');burst(fx,fy-50,50,CONF);if(hearts<3){hearts++;say(fx,fy-104,'+1 ❤️','#ff4d6d')}[0,1,2,3,4].forEach(i=>tone(PENT[i+1],.3,'triangle',.18,0,i*.08))}}
+function updBest(){if(S.zen){if(sc>(S.zBest||0)){S.zBest=sc;S.zBestPad=cur;S.zBestRun=curRun.slice()}}else{if(sc>S.best){S.best=sc;S.bestPad=cur;S.bestRun=curRun.slice()}}}
 function land(){let bi=-1,bd=1e9;pads.forEach((p,i)=>{const d=Math.abs(fx-(p.x+p.dx));if(d<=p.r*1.1&&d<bd){bd=d;bi=i}});
  if(bi>cur){cur=bi;const p=pads[bi],pf=bd<=p.r*.32;p.wob=1.2;fy=p.y-4;
   let pts=(pf?2:1)+(p.fl?2:0),c=(pf?2:1)+(p.fl?3:0);
   if(p.gold){pts*=2;c*=2;say(fx,fy-52,LE().golden,'#ffc83d')}
   if(p.shd){hasShield=true;p.shd=false;say(fx,fy-52,LE().shield,'#7ad4ff');tone(784,.25,'sine',.2,1175)}
-  sc+=pts;landed++;cmb=pf?cmb+1:0;
+  const prevSc=sc;sc+=pts;landed++;cmb=pf?cmb+1:0;
   if(cmb>=5){c*=2;if(cmb==5)say(fx,fy-78,LD().fever,'#ff7eb6')}
   if(luckT>0)c*=2;
   if(p.magnet){p.magnet=false;magT=10;say(fx,fy-54,LP().mag,'#7ad4ff');tone(659,.22,'sine',.2,1046)}
@@ -729,7 +751,7 @@ function land(){let bi=-1,bd=1e9;pads.forEach((p,i)=>{const d=Math.abs(fx-(p.x+p
   if(pf&&cmb>0&&cmb%5==0){c+=5;say(fx,fy-52,l.superLeap,'#47d6a0');burst(fx,fy-40,40,CONF);[0,1,2,3].forEach(i=>tone(PENT[i+2],.35,'triangle',.18,0,i*.09))}
   if(Math.floor(sc/10)>lastTen){lastTen=Math.floor(sc/10);koiSwirl=2.4}
   if(S.sceneAuto){const nb=AUTO_BIOMES[Math.floor(Math.max(0,fx)/BIOME_LEN)%AUTO_BIOMES.length];if(nb!=S.scene){sct=0;prevScene=S.scene;S.scene=nb;save();buildBg(true);say(fx,fy-98,SC[S.scene].e+' '+L().scenes[S.scene],'#ffe89e')}}
-  if(sc>0&&Math.floor(sc/10)>Math.floor((sc-(pf?2:1)-(p.fl?2:0))/10)){say(fx,fy-80,l.hooray+Math.floor(sc/10)*10+'!','#ff7eb6');burst(fx,fy-50,50,CONF);if(hearts<3){hearts++;say(fx,fy-104,'+1 ❤️','#ff4d6d')}[0,1,2,3,4].forEach(i=>tone(PENT[i+1],.3,'triangle',.18,0,i*.08))}
+  milestone(prevSc);
   S.coins+=c;earned+=c;if(S.zen){if(sc>(S.zBest||0)){S.zBest=sc;S.zBestPad=cur;S.zBestRun=curRun.slice()}}else{if(sc>S.best){S.best=sc;S.bestPad=cur;S.bestRun=curRun.slice()}}
   dmProg(1,sc,true);if(pf)dmProg(2,1);
   if(Math.random()<.35&&cbubs.length<3)cbubs.push({x:fx+160+Math.random()*220,y:WY-55-Math.random()*85,r:16,ph:Math.random()*6,got:0});
@@ -740,13 +762,13 @@ function land(){let bi=-1,bd=1e9;pads.forEach((p,i)=>{const d=Math.abs(fx-(p.x+p
   tone(PENT[Math.min(cmb,7)],pf?.6:.35,'sine',pf?.28:.18);tone(PENT[Math.min(cmb,7)]*1.5,.5,'sine',.1,0,.05);
   while(pads.length-cur<7){const l=pads[pads.length-1],nx=l.x+(W<520?95:120)+Math.random()*(maxJ()*(.55+Math.min(.27,pads.length*.01))-100);pads.push(mkPad(nx,pads.length));spawnBug(l.x,nx)}
   pspd=Math.min(1.1,.25+sc*.006);tcam=p.x-W*.25;
-  if(p.bounce){p.bounce=false;sc+=3;S.coins+=4;earned+=4;say(fx,fy-48,LF().bounce,'#ff8fc4');tone(340,.26,'sine',.22,880);
+  if(p.bounce){p.bounce=false;{const pb=sc;sc+=3;milestone(pb)}updBest();if(sc>=10)unlockAch('first10');S.coins+=4;earned+=4;say(fx,fy-48,LF().bounce,'#ff8fc4');tone(340,.26,'sine',.22,880);
    const tp=pads[cur+2]||pads[cur+1];jx0=fx;jy0=fy;jx1=tp.x+tp.dx;jy1=WY-6;jp=0;jd=.74;jh=155;st='jump';p.wob=1.6;hud();save();return}
   st='ready';pph=0;hud()}
  else if(bi==cur){say(fx,fy,L().tooShort,'#fff');fy=pads[cur].y-4;st='ready'}
  else if(hasShield){hasShield=false;ring(fx,WY,85,'#7ad4ff');burst(fx,WY,18,['#7ad4ff','#fff']);say(fx,WY-30,LE().saved,'#7ad4ff');tone(587,.3,'sine',.22,988);fx=pads[cur].x+pads[cur].dx;fy=pads[cur].y-4;st='ready';pph=0}
  else{st='splash';stt=0;if(!S.zen)hearts--;cmb=0;splashSnd();dolphs.forEach(d=>{if(Math.abs(d.x-(fx-cam))<260)d.at=0});ring(fx,WY,100,'#fff');ring(fx,WY,64,'#b6f5e0');burst(fx,WY,22,['#fff','#b6f5e0','#7ad4ff']);say(fx,WY,S.zen?LF().zenSave:(hearts>0?L().oops:L().splash),'#fff');hud()}}
-function over(){st='over';$('os').textContent=sc;$('ob').textContent=curBest();$('oc').textContent=earned;
+function over(){st='over';save();$('os').textContent=sc;$('ob').textContent=curBest();$('oc').textContent=earned;
  const l=L(),nx=SK.find((k,i)=>!S.owned.includes(i)&&S.coins>=k.cost);$('on').textContent=nx?l.unlockTip+l.skins[SK.indexOf(nx)]+l.inMenu:sc>=curBest()&&sc>0?l.bestMsg:l.encourage;
  $('ot').textContent=sc>=curBest()&&sc>0?l.newBest:l.greatTry;
  const rc=REV_COSTS[revives];$('revive').innerHTML=l.revive+(rc||'')+' <span class="coin-ic"></span>';$('revive').classList.toggle('hide',!rc||S.coins<rc);$('over').classList.remove('hide')}
@@ -755,21 +777,6 @@ function update(dt){
  pads.forEach((p,i)=>{p.dx=Math.sin(T*.9+p.ph)*p.amp;p.wob*=.9});
  if(st=='ready'){idleT+=dt;pph+=dt*pspd*(slowT>0?.5:1);pv=.04+.96*(.5-.5*Math.cos(pph*Math.PI));const p=pads[cur];fx=p.x+p.dx;fy=p.y+Math.sin(T*1.8+p.ph)*2.5-4;$('pf').style.height=(pv*100)+'%'}
  else if(st=='jump'){jp+=dt/jd;if(jp>=1){fx=jx1;fy=jy1;land()}else{fx=jx0+(jx1-jx0)*jp;fy=jy0+(jy1-jy0)*jp-Math.sin(jp*Math.PI)*jh;if(S.trail>0){const tr=TR[S.trail];for(let k2=0;k2<2;k2++)if(Math.random()<.72)par.push({x:fx+(Math.random()-.5)*16,y:fy-12+(Math.random()-.5)*12,vx:(Math.random()-.5)*1.1,vy:.3+Math.random()*.7,l:.72,c:tr.cols[Math.random()*tr.cols.length|0],r:2.4+Math.random()*2.6})}
- geysers.forEach(gy=>{if(gy.used||gy.x-cam<-60||gy.x-cam>W+60)return;const gh=28+Math.sin(T*6+gy.ph)*8;
-  g.save();g.strokeStyle='rgba(122,212,255,.78)';g.lineWidth=2.5;g.beginPath();g.ellipse(gy.x,WY,22,7,0,0,7);g.stroke();
-  const gg=g.createLinearGradient(gy.x,WY,gy.x,WY-gh);gg.addColorStop(0,'rgba(122,212,255,.65)');gg.addColorStop(1,'rgba(255,255,255,.05)');
-  g.fillStyle=gg;g.beginPath();g.moveTo(gy.x-10,WY);g.quadraticCurveTo(gy.x-4,WY-gh,gy.x,WY-gh);g.quadraticCurveTo(gy.x+4,WY-gh,gy.x+10,WY);g.fill();g.restore()});
- starCoins.forEach(sc2=>{if(sc2.got)return;const sy=sc2.y+Math.sin(T*3.5+sc2.ph)*5;g.save();g.translate(sc2.x,sy);g.rotate(Math.sin(T*2+sc2.ph)*.18);
-  g.fillStyle='#ffd45a';g.beginPath();for(let i=0;i<5;i++){const a1=i*1.256-1.57,a2=a1+.628;g.lineTo(Math.cos(a1)*13,Math.sin(a1)*13);g.lineTo(Math.cos(a2)*6,Math.sin(a2)*6)}g.closePath();g.fill();
-  g.strokeStyle='#fffbe6';g.lineWidth=1.5;g.stroke();g.restore()});
- gflies.forEach(gf=>{if(gf.got)return;const gx=gf.x+Math.cos(T*2.5+gf.ph)*10,gy=gf.y+Math.sin(T*3.2+gf.ph)*8;
-  const fg=g.createRadialGradient(gx,gy,2,gx,gy,22);fg.addColorStop(0,'rgba(255,240,130,.9)');fg.addColorStop(1,'rgba(255,210,70,0)');
-  g.fillStyle=fg;g.beginPath();g.arc(gx,gy,22,0,7);g.fill();g.fillStyle='#fffbe6';g.beginPath();g.arc(gx,gy,4.5,0,7);g.fill()});
- {const tx=tadpole.x,ty=tadpole.y,tw=Math.sin(T*14)*4;g.save();g.fillStyle='#2f7fd6';g.beginPath();g.ellipse(tx,ty,8,5.5,0,0,7);g.fill();
-  g.strokeStyle='#2f7fd6';g.lineWidth=2.5;g.lineCap='round';g.beginPath();g.moveTo(tx-7,ty);g.quadraticCurveTo(tx-14,ty+tw,tx-20,ty-tw*.6);g.stroke();
-  g.fillStyle='#fff';g.beginPath();g.arc(tx+3,ty-1.5,1.8,0,7);g.fill();g.fillStyle='#223';g.beginPath();g.arc(tx+3.5,ty-1.5,.9,0,7);g.fill();
-  if(tadpole.heart>0){g.globalAlpha=Math.min(1,tadpole.heart);g.fillStyle='#ff6b9d';g.font='14px sans-serif';g.fillText('💗',tx+2,ty-14-(1.2-tadpole.heart)*14)}
-  g.restore()}
  cbubs.forEach(cb=>{if(!cb.got&&Math.hypot(fx-cb.x,(fy-18)-cb.y)<38){cb.got=1;S.coins+=4;earned+=4;save();hud();say(cb.x,cb.y,'+4 $','#ffc83d');burst(cb.x,cb.y,12,['#ffc83d','#fff']);tone(988,.16,'sine',.2,1318)}});
  geysers.forEach(gy=>{if(!gy.used&&Math.hypot(fx-gy.x,fy-(WY-26))<42){gy.used=1;jh+=42;jx1+=42;say(gy.x,WY-45,LC2().geyser,'#7ad4ff');burst(gy.x,WY-20,16,['#7ad4ff','#fff']);tone(660,.22,'sine',.2,1100)}});
  starCoins.forEach(sc2=>{if(!sc2.got&&Math.hypot(fx-sc2.x,(fy-18)-sc2.y)<38){sc2.got=1;S.coins+=5;earned+=5;save();hud();say(sc2.x,sc2.y,LC2().star,'#ffd45a');burst(sc2.x,sc2.y,14,['#ffd45a','#fff']);tone(1046,.18,'sine',.2,1396)}});
@@ -783,8 +790,8 @@ function update(dt){
  par.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.14;p.l-=dt*.9});par=par.filter(p=>p.l>0);
  txt.forEach(t=>{t.y-=dt*36;t.l-=dt});txt=txt.filter(t=>t.l>0);
  twk.forEach(t=>{t.x+=t.vx;t.y+=t.vy;t.r+=t.sp;t.l-=dt});for(let i=twk.length-1;i>=0;i--)if(twk[i].l<=0)twk.splice(i,1);
- wt+=dt;if(wm==0&&wt>14){wt=0;wc=wc=='clear'?'petals':wc=='petals'?'mist':wc=='mist'?'rain':'clear'}
- if(S.sceneAuto){sct+=dt;if(sct>=60){sct=0;prevScene=S.scene;S.scene=(S.scene+1)%3;save();buildBg(true);if(st=='menu')scenes()}}
+ wt+=dt;if(wm==0&&wt>14&&!RM){wt=0;wc=wc=='clear'?'petals':wc=='petals'?'mist':wc=='mist'?'rain':'clear'}
+ 
  const w=wm==0?wc:WM[wm];ri+=((w=='rain'?1:0)-ri)*Math.min(1,dt*1.5);
  if(ri>.55)wasRain=1;if(wasRain&&ri<.18){wasRain=0;rainbowT=14;say(fx,fy-85,LC2().rainbow,'#ff8fc4');for(let i=1;i<=3;i++){const np=pads[cur+i];if(np)starCoins.push({x:np.x,y:WY-78,ph:i,got:0})}}
  if(rainbowT>0)rainbowT=Math.max(0,rainbowT-dt);if(spotT>0)spotT=Math.max(0,spotT-dt);if(magT>0)magT=Math.max(0,magT-dt);if(luckT>0)luckT=Math.max(0,luckT-dt);if(slowT>0)slowT=Math.max(0,slowT-dt);
@@ -1159,6 +1166,22 @@ g.lineCap='round';const gSpan=W+30;
   if(goalPad>0&&pads.indexOf(p)==goalPad)drawLantern(g,x-r*.74,y-r*.14,.85,p.ph,true);
   if(p.gold){for(let s=0;s<3;s++){const sx=x+Math.cos(T*1.6+s*2.1+p.ph)*r*.58,sy=y+Math.sin(T*1.6+s*2.1+p.ph)*r*.22*sq,sa=Math.max(0,Math.sin(T*4.5+s*2+p.ph));
    if(sa>.2){g.save();g.translate(sx,sy);g.scale(sa*.9,sa*.9);g.fillStyle='#fffbe6';g.beginPath();g.moveTo(0,-6);g.lineTo(1.5,-1.5);g.lineTo(6,0);g.lineTo(1.5,1.5);g.lineTo(0,6);g.lineTo(-1.5,1.5);g.lineTo(-6,0);g.lineTo(-1.5,-1.5);g.fill();g.restore()}}}});
+ // collectibles + tadpole (moved here from update(): they were painted over every frame)
+ geysers.forEach(gy=>{if(gy.used||gy.x-cam<-60||gy.x-cam>W+60)return;const gh=28+Math.sin(T*6+gy.ph)*8;
+  g.save();g.strokeStyle='rgba(122,212,255,.78)';g.lineWidth=2.5;g.beginPath();g.ellipse(gy.x,WY,22,7,0,0,7);g.stroke();
+  const gg=g.createLinearGradient(gy.x,WY,gy.x,WY-gh);gg.addColorStop(0,'rgba(122,212,255,.65)');gg.addColorStop(1,'rgba(255,255,255,.05)');
+  g.fillStyle=gg;g.beginPath();g.moveTo(gy.x-10,WY);g.quadraticCurveTo(gy.x-4,WY-gh,gy.x,WY-gh);g.quadraticCurveTo(gy.x+4,WY-gh,gy.x+10,WY);g.fill();g.restore()});
+ starCoins.forEach(sc2=>{if(sc2.got)return;const sy=sc2.y+Math.sin(T*3.5+sc2.ph)*5;g.save();g.translate(sc2.x,sy);g.rotate(Math.sin(T*2+sc2.ph)*.18);
+  g.fillStyle='#ffd45a';g.beginPath();for(let i=0;i<5;i++){const a1=i*1.256-1.57,a2=a1+.628;g.lineTo(Math.cos(a1)*13,Math.sin(a1)*13);g.lineTo(Math.cos(a2)*6,Math.sin(a2)*6)}g.closePath();g.fill();
+  g.strokeStyle='#fffbe6';g.lineWidth=1.5;g.stroke();g.restore()});
+ gflies.forEach(gf=>{if(gf.got)return;const gx=gf.x+Math.cos(T*2.5+gf.ph)*10,gy=gf.y+Math.sin(T*3.2+gf.ph)*8;
+  const fg=g.createRadialGradient(gx,gy,2,gx,gy,22);fg.addColorStop(0,'rgba(255,240,130,.9)');fg.addColorStop(1,'rgba(255,210,70,0)');
+  g.fillStyle=fg;g.beginPath();g.arc(gx,gy,22,0,7);g.fill();g.fillStyle='#fffbe6';g.beginPath();g.arc(gx,gy,4.5,0,7);g.fill()});
+ {const tx=tadpole.x,ty=tadpole.y,tw=Math.sin(T*14)*4;g.save();g.fillStyle='#2f7fd6';g.beginPath();g.ellipse(tx,ty,8,5.5,0,0,7);g.fill();
+  g.strokeStyle='#2f7fd6';g.lineWidth=2.5;g.lineCap='round';g.beginPath();g.moveTo(tx-7,ty);g.quadraticCurveTo(tx-14,ty+tw,tx-20,ty-tw*.6);g.stroke();
+  g.fillStyle='#fff';g.beginPath();g.arc(tx+3,ty-1.5,1.8,0,7);g.fill();g.fillStyle='#223';g.beginPath();g.arc(tx+3.5,ty-1.5,.9,0,7);g.fill();
+  if(tadpole.heart>0){g.globalAlpha=Math.min(1,tadpole.heart);g.fillStyle='#ff6b9d';g.font='14px sans-serif';g.fillText('💗',tx+2,ty-14-(1.2-tadpole.heart)*14)}
+  g.restore()}
  bugs.forEach(b=>{if(b.got||b.x-cam<-60||b.x-cam>W+60)return;const by=b.y+Math.sin(T*3.5+b.ph)*8,bx=b.x+Math.cos(T*2+b.ph)*6,fl=Math.sin(T*18+b.ph)*.6;
   g.save();g.translate(bx,by);
   if(b.type==0){g.fillStyle='rgba(120,235,255,.75)';g.beginPath();g.ellipse(-5,-4+fl*4,8,3.2,-.4,0,7);g.ellipse(5,-4-fl*4,8,3.2,.4,0,7);g.fill();
@@ -1170,7 +1193,7 @@ g.lineCap='round';const gSpan=W+30;
  cbubs.forEach(cb=>{if(cb.got)return;g.save();g.translate(cb.x,cb.y);
   const bg3=g.createRadialGradient(-4,-4,2,0,0,cb.r);bg3.addColorStop(0,'rgba(255,255,255,.2)');bg3.addColorStop(.7,'rgba(255,220,100,.25)');bg3.addColorStop(1,'rgba(255,235,150,.7)');
   g.fillStyle=bg3;g.strokeStyle='rgba(255,248,200,.85)';g.lineWidth=2;g.beginPath();g.arc(0,0,cb.r,0,7);g.fill();g.stroke();
-  g.fillStyle='#ffc83d';g.beginPath();g.arc(0,0,7,0,7);g.fill();g.fillStyle='#7a4400';g.font='700 10px Fredoka,sans-serif';g.textAlign='center';g.fillText('$',0,3.5);
+  g.fillStyle='#ffc83d';g.beginPath();g.arc(0,0,7,0,7);g.fill();g.fillStyle='#7a4400';g.font='700 10px Fredoka,"Noto Sans Devanagari","Noto Sans Arabic","Noto Sans JP","Noto Sans KR","Noto Sans SC",system-ui,sans-serif';g.textAlign='center';g.fillText('$',0,3.5);
   g.restore()});
  if(st=='ready'){const d=minJ()+pv*(maxJ()-minJ())+windPx;for(let s=1;s<=12;s++){const t=s/12;g.fillStyle='rgba(255,255,255,'+(.8-t*.4)+')';g.beginPath();g.arc(fx+d*t,fy-Math.sin(t*Math.PI)*(75+pv*95)+(WY-6-fy)*t,s==12?5:3,0,7);g.fill()}
   g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=3;g.setLineDash([6,5]);g.beginPath();g.ellipse(fx+d,WY,24,10,0,0,7);g.stroke();g.setLineDash([])}
@@ -1188,7 +1211,7 @@ g.lineCap='round';const gSpan=W+30;
   frog(g,fx,fy,fs*(1+breath)*(st=='splash'?.6+.4*ap:1),SK[S.skin],pose,bl,crouch,S.hat,fExpr);
   if(happyT>0){g.save();g.fillStyle='#ffd45a';for(let si=0;si<4;si++){const sa=T*5+si*1.57,sx=fx+Math.cos(sa)*34*fs,sy=fy-36*fs+Math.sin(sa)*18*fs;g.beginPath();g.arc(sx,sy,2.6,0,7);g.fill()}g.restore()}
   if(st=='splash'&&stt<.85){g.save();g.fillStyle='#ffe89e';for(let di=0;di<3;di++){const da=T*8+di*2.09;g.beginPath();g.arc(fx+Math.cos(da)*22*fs,fy-56*fs+Math.sin(da)*7*fs,2.8,0,7);g.fill()}g.restore()}
-  if(st=='ready'&&idleT>5.5){const zp=(T*.9)%1;g.save();g.globalAlpha=1-zp;g.fillStyle='#fff';g.font='700 15px Fredoka,sans-serif';g.fillText('z',fx+22*fs,fy-58*fs-zp*22);g.restore()}
+  if(st=='ready'&&idleT>5.5){const zp=(T*.9)%1;g.save();g.globalAlpha=1-zp;g.fillStyle='#fff';g.font='700 15px Fredoka,"Noto Sans Devanagari","Noto Sans Arabic","Noto Sans JP","Noto Sans KR","Noto Sans SC",system-ui,sans-serif';g.fillText('z',fx+22*fs,fy-58*fs-zp*22);g.restore()}
   if(hasShield&&st!='splash'){const br=54*fs,bx=fx,by=fy-34*fs;
    const bg2=g.createRadialGradient(bx-br*.25,by-br*.25,br*.15,bx,by,br);
    bg2.addColorStop(0,'rgba(255,255,255,.04)');bg2.addColorStop(.68,'rgba(130,232,255,.14)');bg2.addColorStop(1,'rgba(170,244,255,.42)');
@@ -1198,14 +1221,15 @@ g.lineCap='round';const gSpan=W+30;
    g.beginPath();g.arc(bx,by,br*.78,Math.PI*1.12,Math.PI*1.45);g.stroke()}
   g.globalAlpha=1}
  par.forEach(p=>{g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()});g.globalAlpha=1;
- g.textAlign='center';g.lineJoin='round';g.font='700 26px Fredoka,system-ui,sans-serif';txt.forEach(t=>{g.globalAlpha=Math.min(1,t.l*1.5);g.strokeStyle='rgba(30,50,80,.8)';g.lineWidth=6;g.strokeText(t.t,t.x,t.y);g.fillStyle=t.c;g.fillText(t.t,t.x,t.y)});g.globalAlpha=1;
+ g.textAlign='center';g.lineJoin='round';g.font='700 26px Fredoka,"Noto Sans Devanagari","Noto Sans Arabic","Noto Sans JP","Noto Sans KR","Noto Sans SC",system-ui,sans-serif';txt.forEach(t=>{g.globalAlpha=Math.min(1,t.l*1.5);g.strokeStyle='rgba(30,50,80,.8)';g.lineWidth=6;g.strokeText(t.t,t.x,t.y);g.fillStyle=t.c;g.fillText(t.t,t.x,t.y)});g.globalAlpha=1;
  g.restore();
  if(ffA>.01)ffl.forEach(f=>{const x=((f.x*W+Math.sin(T*.5+f.p)*30)%W+W)%W,y=BY+20+f.y*(H-BY-40)+Math.cos(T*.6+f.p)*14,a=ffA*(.3+.6*(.5+.5*Math.sin(T*2.2+f.p)));const q=g.createRadialGradient(x,y,0,x,y,12);q.addColorStop(0,'rgba(255,245,170,'+a+')');q.addColorStop(1,'rgba(255,245,170,0)');g.fillStyle=q;g.fillRect(x-12,y-12,24,24)});
  if(ri>.02){g.strokeStyle='rgba(220,245,255,'+.5*ri+')';g.lineWidth=1.5;g.beginPath();rain.forEach(d=>{d.y+=d.v*.016;d.x-=d.v*.003;if(d.y>H){d.y=-20;d.x=Math.random()*(W+100)}if(d.y>minPY&&Math.random()<.025*ri)ring(d.x+cam,d.y,22,'#bef7eb');g.moveTo(d.x,d.y);g.lineTo(d.x+3,d.y-14)});g.stroke()}
  if(mi>.02){mist.forEach(m=>{m.x+=m.v*.016;if(m.x>W+200)m.x=-200;const q=g.createRadialGradient(m.x,m.y,8,m.x,m.y,110*m.s);q.addColorStop(0,'rgba(225,252,244,'+(.22*mi)+')');q.addColorStop(1,'rgba(225,252,244,0)');g.fillStyle=q;g.fillRect(m.x-120*m.s,m.y-50*m.s,240*m.s,100*m.s)})}
  if(pi>.02)pet.forEach(p=>{p.x+=(p.v+Math.sin(T+p.p)*12)*.016;p.y+=p.v*.7*.016;if(p.y>H||p.x>W){p.y=-10;p.x=Math.random()*W*.9}g.globalAlpha=pi*.9;g.fillStyle='#ff9cc6';g.beginPath();g.ellipse(p.x,p.y,7,4,Math.sin(T*2+p.p),0,7);g.fill()});g.globalAlpha=1}
 
-let lt=0;function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-(lt||ts))/1000);lt=ts;T+=dt;if(wdHappy>0)wdHappy=Math.max(0,wdHappy-dt);update(dt);draw();if(st=='menu'&&curTab==0)drawSkinPrev();drawWardStage()}
+const uiHold=()=>!$('guide-ov').classList.contains('hide')||!$('rot-ov').classList.contains('hide')||document.hidden;
+let lt=0;function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-(lt||ts))/1000);lt=ts;T+=dt;if(wdHappy>0)wdHappy=Math.max(0,wdHappy-dt);if(!uiHold())update(dt);draw();if(st=='menu'&&curTab==0)drawSkinPrev();drawWardStage()}
 
 let skCvs=[];
 function drawSkinPrev(){skCvs.forEach((x,i)=>{const k=SK[i],o=S.owned.includes(i),sel=S.skin==i;
@@ -1215,16 +1239,16 @@ function drawSkinPrev(){skCvs.forEach((x,i)=>{const k=SK[i],o=S.owned.includes(i
  const hop=sel?Math.abs(Math.sin(T*4.2))*4.5:0;
  const crouch=sel?Math.max(0,-Math.sin(T*4.2))*.07:0;
  frog(x,28,58-hop,.62*(1+breath),k,hop>2.8?2:0,bl,crouch,S.hat,'idle',S.outfit,S.jewel);
- if(!o){x.fillStyle='rgba(30,40,60,.35)';x.fillRect(0,0,56,64)}})}
+ if(!o){x.save();x.globalCompositeOperation='source-atop';x.fillStyle='rgba(30,40,60,.45)';x.fillRect(0,0,56,64);x.restore()}})}
 function skins(){const b=$('skins');b.innerHTML='';skCvs=[];SK.forEach((k,i)=>{const e=document.createElement('button'),o=S.owned.includes(i);e.className='sk'+(S.skin==i?' on':'');
  const c=document.createElement('canvas');c.width=112;c.height=128;skCvs.push(c.getContext('2d'));
  const lbl=document.createElement('span');lbl.innerHTML=o?L().skins[i]:'🔒 '+k.cost+' <span class="coin-ic"></span>';e.append(c,lbl);
- e.onclick=()=>{au();if(o)S.skin=i;else if(S.coins>=k.cost){S.coins-=k.cost;S.owned.push(i);S.skin=i;[0,1,2].forEach(j=>tone(PENT[j+3],.3,'triangle',.18,0,j*.1))}else{e.lastChild.innerHTML=L().need+(k.cost-S.coins)+' <span class="coin-ic"></span>';return}save();skins();hud()};b.append(e)})}
+ e.onclick=()=>{au();if(o)S.skin=i;else if(S.coins>=k.cost){S.coins-=k.cost;S.owned.push(i);S.skin=i;[0,1,2].forEach(j=>tone(PENT[j+3],.3,'triangle',.18,0,j*.1))}else{e.lastChild.innerHTML=needS(k.cost-S.coins);return}save();skins();hud()};b.append(e)})}
 function scenes(){const b=$('scenes');b.innerHTML='';
  const ae=document.createElement('button');ae.className='ch'+(S.sceneAuto?' on':'');ae.textContent=L().auto;
- ae.onclick=()=>{au();S.sceneAuto=!S.sceneAuto;sct=0;if(S.sceneAuto&&S.scene>2){prevScene=S.scene;S.scene=0;buildBg(true)}save();scenes()};b.append(ae);
+ ae.onclick=()=>{au();S.sceneAuto=!S.sceneAuto;sct=0;if(S.sceneAuto){const nb=AUTO_BIOMES[Math.floor(Math.max(0,fx)/BIOME_LEN)%AUTO_BIOMES.length];if(nb!=S.scene){prevScene=S.scene;S.scene=nb;buildBg(true)}}save();scenes()};b.append(ae);
  SC.forEach((k,i)=>{const e=document.createElement('button');e.className='ch'+(S.scene==i?' on':'');e.textContent=k.e+' '+L().scenes[i];
-  e.onclick=()=>{au();prevScene=S.scene;S.scene=i;sct=0;if(i>2)S.sceneAuto=false;save();buildBg(true);scenes()};b.append(e)})}
+  e.onclick=()=>{au();prevScene=S.scene;S.scene=i;sct=0;S.sceneAuto=false;save();buildBg(true);scenes()};b.append(e)})}
 let paused=false;
 function achs(){const b=$('achs');b.innerHTML='';
  const ld=LD(),tgt=[2,15,3],dh=document.createElement('div');dh.style.cssText='font-size:12px;font-weight:700;opacity:.8;margin-bottom:2px';
@@ -1239,13 +1263,13 @@ function achs(){const b=$('achs');b.innerHTML='';
 let curTab=0;
 function setTab(t){curTab=t;[0,1,2,3].forEach(i=>{$('tb'+i).classList.toggle('on',i==t);$('p'+i).classList.toggle('hide',i!=t)})}
 document.querySelectorAll('#mtabs .tab').forEach(b=>b.onclick=()=>{au();setTab(+b.dataset.t)});
-const HATS=[{cost:0,ic:'🐸'},{cost:120,ic:'👒'},{cost:220,ic:'🌸'},{cost:300,ic:'😎'},{cost:400,ic:'🧣'}];
+const HATS=[{cost:0,ic:'🐸'},{cost:120,ic:'👒'},{cost:220,ic:'🌸'},{cost:300,ic:'😎'},{cost:400,ic:'🐱'}];
 function hats(){const b=$('hats');if(!b)return;b.innerHTML='';HATS.forEach((h,i)=>{const o=S.hats.includes(i),e=document.createElement('button');e.className='ch'+(S.hat==i?' on':'');
- e.innerHTML=h.ic+' '+LF().hats[i]+(o?'':' — 🔒 '+h.cost+' <span class="coin-ic"></span>');
- e.onclick=()=>{au();if(o)S.hat=i;else if(S.coins>=h.cost){S.coins-=h.cost;S.hats.push(i);S.hat=i;[0,1,2].forEach(j=>tone(PENT[j+3],.3,'triangle',.18,0,j*.1))}else{e.innerHTML=L().need+(h.cost-S.coins)+' <span class="coin-ic"></span>';return}save();hats();hud()};b.append(e)})}
+ e.innerHTML=h.ic+' '+LWD().hats[i]+(o?'':' — 🔒 '+h.cost+' <span class="coin-ic"></span>');
+ e.onclick=()=>{au();if(o)S.hat=i;else if(S.coins>=h.cost){S.coins-=h.cost;S.hats.push(i);S.hat=i;[0,1,2].forEach(j=>tone(PENT[j+3],.3,'triangle',.18,0,j*.1))}else{e.innerHTML=needS(h.cost-S.coins);return}save();hats();hud()};b.append(e)})}
 function trails(){const b=$('trails');b.innerHTML='';TR.forEach((t,i)=>{const o=S.trails.includes(i),e=document.createElement('button');e.className='ch'+(S.trail==i?' on':'');
  e.innerHTML=t.e+' '+L().trails[i]+(o?'':' — 🔒 '+t.cost+' <span class="coin-ic"></span>');
- e.onclick=()=>{au();if(o)S.trail=i;else if(S.coins>=t.cost){S.coins-=t.cost;S.trails.push(i);S.trail=i;[0,1,2].forEach(j=>tone(PENT[j+3],.3,'triangle',.18,0,j*.1))}else{e.innerHTML=L().need+(t.cost-S.coins)+' <span class="coin-ic"></span>';return}save();trails();hud()};b.append(e)})}
+ e.onclick=()=>{au();if(o)S.trail=i;else if(S.coins>=t.cost){S.coins-=t.cost;S.trails.push(i);S.trail=i;[0,1,2].forEach(j=>tone(PENT[j+3],.3,'triangle',.18,0,j*.1))}else{e.innerHTML=needS(t.cost-S.coins);return}save();trails();hud()};b.append(e)})}
 function openMenu(fromPlay){if(st=='menu'&&!fromPlay&&paused){play(false);return}
  if(fromPlay===true){paused=false}else if(st=='ready'||st=='jump'||(st=='splash'&&hearts>0)){paused=true;fx=pads[cur].x+pads[cur].dx;fy=pads[cur].y-4}else if(st=='over'){paused=false}
  st='menu';skins();hats();scenes();trails();achs();$('play').textContent=paused?L().resume:L().play;$('restart').classList.toggle('hide',!paused);
@@ -1259,16 +1283,19 @@ $('play').onclick=()=>play(false);$('restart').onclick=()=>play(true);$('revive'
 $('again').onclick=()=>play(true);$('tomenu').onclick=()=>openMenu(true);$('blg').onclick=()=>{au();openLang()};
 $('bfs').onclick=()=>{au();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else enterFS()};
 $('bm').onclick=()=>{if(document.activeElement)document.activeElement.blur();openMenu(false)};
-$('bi').onclick=()=>{au();if(document.activeElement)document.activeElement.blur();if(st=='ready'||st=='jump'||(st=='splash'&&hearts>0)){paused=true;fx=pads[cur].x+pads[cur].dx;fy=pads[cur].y-4}const lg=LG();$('gd-t').textContent=lg.t;$('gd-ok').textContent=lg.ok;$('gd-list').innerHTML=lg.items.map(([ic,nm,ds])=>'<div style="display:block;padding:4px 0;border-bottom:1px solid rgba(40,90,60,.1)"><b>'+ic+' '+nm+'</b><div style="opacity:.82;font-size:11.5px">'+ds+'</div></div>').join('');$('guide-ov').classList.remove('hide')};
-$('gd-ok').onclick=()=>{au();$('guide-ov').classList.add('hide');if(paused){paused=false;st='ready'}};
+$('bi').onclick=()=>{au();if(document.activeElement)document.activeElement.blur();const lg=LG();$('gd-t').textContent=lg.t;$('gd-ok').textContent=lg.ok;$('gd-list').innerHTML=lg.items.map(([ic,nm,ds])=>'<div style="display:block;padding:4px 0;border-bottom:1px solid rgba(40,90,60,.1)"><b>'+ic+' '+nm+'</b><div style="opacity:.82;font-size:11.5px">'+ds+'</div></div>').join('');$('guide-ov').classList.remove('hide')};
+$('gd-ok').onclick=()=>{au();$('guide-ov').classList.add('hide')};
 $('gift').onclick=()=>{au();S.coins+=10;S.gift=new Date().toDateString();save();hud();$('gift').classList.add('hide');skins();[0,1,2,3].forEach(i=>tone(PENT[i+2],.3,'triangle',.18,0,i*.08))};
 $('bsn').onclick=()=>{S.snd=S.snd?0:1;$('bsn').textContent=S.snd?'🔊':'🔇';save();au()};
-const setWBtn=()=>{$('bw').innerHTML=WI[WM[wm]];$('bw').title='Weather: '+WM[wm]};setWBtn();$('bw').onclick=()=>{au();if(wm>0&&wm==4)wc=WM[wm];wm=(wm+1)%5;if(wm>0)wc=WM[wm];wt=0;setWBtn()};
+const setWBtn=()=>{$('bw').innerHTML=WI[WM[wm]];$('bw').title=UI().w+': '+UI().wm[wm]};setWBtn();$('bw').onclick=()=>{au();if(wm>0&&wm==4)wc=WM[wm];wm=(wm+1)%5;if(wm>0)wc=WM[wm];wt=0;setWBtn()};
 cv.addEventListener('pointerdown',e=>{if(st=='ready'){const rc=cv.getBoundingClientRect(),mx=e.clientX-rc.left+cam,my=e.clientY-rc.top;
  const shHit=shootStars.find(ss=>!ss.got&&Math.hypot((e.clientX-rc.left)-ss.x,(e.clientY-rc.top)-ss.y)<34);if(shHit){au();shHit.got=1;S.coins+=5;earned+=5;save();hud();say(shHit.x+cam,shHit.y,LW(),'#ffe89e');burst(shHit.x+cam,shHit.y,18,CONF);[0,1,2].forEach(i=>tone(PENT[i+4],.25,'triangle',.16,0,i*.06));return}
  const hit=cbubs.find(cb=>!cb.got&&Math.hypot(mx-cb.x,my-cb.y)<28);
  if(hit){au();hit.got=1;S.coins+=4;earned+=4;save();hud();say(hit.x,hit.y,'+4 $','#ffc83d');burst(hit.x,hit.y,14,['#ffc83d','#fff']);tone(988,.16,'sine',.2,1318);return}}jump()});
-addEventListener('keydown',e=>{if(['Space','Enter','ArrowUp'].includes(e.code)){e.preventDefault();if(st=='ready')jump();else if(st=='over')play()}});
+addEventListener('keydown',e=>{if(!['Space','Enter','ArrowUp'].includes(e.code))return;const t=e.target;if(t&&(t.tagName=='BUTTON'||t.tagName=='A'))return;
+ if(uiHold()||!$('ward-ov').classList.contains('hide')||!$('lang-ov').classList.contains('hide'))return;
+ e.preventDefault();if(e.repeat)return;if(st=='ready')jump();else if(st=='over')play(true);else if(st=='menu'&&!$('menu').classList.contains('hide'))play(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(ac&&ac.state=='running')ac.suspend().catch(()=>{});if(st=='ready'||st=='jump'||(st=='splash'&&hearts>0))openMenu(false)}else if(ac&&S.snd&&ac.state=='suspended')ac.resume().catch(()=>{})});
 $('bsn').textContent=S.snd?'🔊':'🔇';
 
 const OUTFITS=[{cost:0,ic:'🐸'},{cost:280,ic:'🌺'},{cost:320,ic:'🎀'},{cost:360,ic:'🍓'},{cost:200,ic:'🧣'},{cost:420,ic:'💃'},{cost:460,ic:'👗'},{cost:380,ic:'👘'},{cost:440,ic:'🌷'}];
@@ -1282,7 +1309,7 @@ function renderWardrobe(){
   const r=document.createElement('div');r.className='row';r.style.justifyContent='flex-start';
   arr.forEach((it,i)=>{const o=owned.includes(i),b=document.createElement('button');b.className='ch'+(curId==i?' on':'');b.style.cssText='font-size:12.5px;padding:6px 10px';
    b.innerHTML=(it.ic||'')+' '+names[i]+(o?'':' — 🔒 '+it.cost+' <span class="coin-ic"></span>');
-   b.onclick=()=>{au();if(o)onPick(i);else if(S.coins>=it.cost){S.coins-=it.cost;owned.push(i);onPick(i);[0,1,2].forEach(j=>tone(PENT[j+3],.3,'triangle',.18,0,j*.1))}else{b.innerHTML=L().need+(it.cost-S.coins)+' <span class="coin-ic"></span>';return}wdHappy=1;save();renderWardrobe();skins();hud()};
+   b.onclick=()=>{au();if(o)onPick(i);else if(S.coins>=it.cost){S.coins-=it.cost;owned.push(i);onPick(i);[0,1,2].forEach(j=>tone(PENT[j+3],.3,'triangle',.18,0,j*.1))}else{b.innerHTML=needS(it.cost-S.coins);return}wdHappy=1;save();renderWardrobe();skins();hud()};
    r.append(b)});box.append(r);
  };
  mkRow(lw.sec[0],SK,S.owned,S.skin,L().skins,i=>S.skin=i);
@@ -1305,7 +1332,7 @@ $('wd-snap').onclick=()=>{au();tone(1046,.12,'sine',.2);const sc2=document.creat
  const sg=sx.createLinearGradient(0,0,0,360);sg.addColorStop(0,'#3c9ef0');sg.addColorStop(.52,'#d2f1ff');sg.addColorStop(.53,'#36b8c9');sg.addColorStop(1,'#167d9c');sx.fillStyle=sg;sx.fillRect(0,0,640,360);
  sx.fillStyle='#4cbf62';sx.beginPath();sx.ellipse(320,275,130,34,0,0,7);sx.fill();
  frog(sx,320,264,1.95,SK[S.skin],0,0,0,S.hat,'happy',S.outfit,S.jewel);
- sx.fillStyle='#fff';sx.font='700 28px Fredoka,sans-serif';sx.textAlign='center';sx.shadowColor='rgba(0,0,0,.35)';sx.shadowBlur=6;sx.fillText(LE().title,320,44);
+ sx.fillStyle='#fff';sx.font='700 28px Fredoka,"Noto Sans Devanagari","Noto Sans Arabic","Noto Sans JP","Noto Sans KR","Noto Sans SC",system-ui,sans-serif';sx.textAlign='center';sx.shadowColor='rgba(0,0,0,.35)';sx.shadowBlur=6;sx.fillText(LE().title,320,44);
  sc2.toBlob(async blob=>{const file=new File([blob],'lotus-leap-frog.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:LE().title,text:LE().title});return}catch(e){}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lotus-leap-frog.png';a.click();
@@ -1314,4 +1341,14 @@ $('wd-snap').onclick=()=>{au();tone(1046,.12,'sine',.2);const sc2=document.creat
 
 if(!SK[S.skin]||!S.owned.includes(S.skin))S.skin=0;
 rs();newGame();applyLang();if(!S.lang){$('menu').classList.add('hide');openLang()}else{openMenu(true)}requestAnimationFrame(loop);
-</script></body></html>
+</script><button id="dbg-t" aria-label="Debug" style="position:fixed;left:8px;bottom:8px;z-index:30;opacity:.55;border:0;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer">🛠</button>
+<div id="dbg" class="hide" style="position:fixed;left:8px;bottom:52px;z-index:30;background:rgba(0,0,0,.8);color:#fff;padding:8px;border-radius:12px;display:flex;flex-direction:column;gap:6px;font:600 13px system-ui,sans-serif">
+<button class="ch" id="d-coin">+10000 coins</button><button class="ch" id="d-sc">+10 score</button><button class="ch" id="d-hp">Refill hearts</button><button class="ch" id="d-pond">Next pond</button><button class="ch" id="d-reset">Reset save</button></div>
+<script>
+$('dbg-t').onclick=()=>$('dbg').classList.toggle('hide');
+const dbg=(id,f)=>$(id).onclick=()=>{f();save();hud()};
+dbg('d-coin',()=>{S.coins+=10000});dbg('d-sc',()=>{const pv0=sc;sc+=10;milestone(pv0);updBest()});dbg('d-hp',()=>{hearts=3});
+dbg('d-pond',()=>{S.sceneAuto=false;prevScene=S.scene;S.scene=(S.scene+1)%SC.length;buildBg(true);if(st=='menu')scenes()});
+$('d-reset').onclick=()=>{window.__reset=1;localStorage.removeItem('lotusleap_unlocked');location.reload()};
+</script>
+</body></html>
