@@ -126,9 +126,9 @@ html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#143;fon
 <script>
 const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d');
 const S={best:0,bestPad:0,zBest:0,zBestPad:0,coins:0,owned:[0,1],skin:1,hats:[0],hat:0,outfits:[0],outfit:0,jewels:[0],jewel:0,zen:false,ghost:false,bestRun:[],zBestRun:[],scene:0,sceneAuto:true,snd:1,gift:'',trails:[0],trail:0,lang:'',ach:[],bugs:0,dflips:0,dm:{d:'',p:[0,0,0],c:0}};
-// Fresh session on each run (no old data loaded)
+try{Object.assign(S,JSON.parse(localStorage.getItem('lotusleap_unlocked')||'{}'))}catch(e){}
 S.owned=[0,1,2,3,4];S.hats=[0,1,2,3,4];S.outfits=[0,1,2,3,4,5,6,7,8];S.jewels=[0,1,2,3];S.trails=[0,1,2,3];S.ach=['first10','streak5','night','bug5','rich','dolphin'];if(S.coins<99999)S.coins=99999;if(S.hat==null)S.hat=0;if(S.zen==null)S.zen=false;if(S.ghost==null)S.ghost=false;if(!Array.isArray(S.bestRun))S.bestRun=[];if(!Array.isArray(S.zBestRun))S.zBestRun=[];if(S.zBest==null)S.zBest=0;if(S.zBestPad==null)S.zBestPad=0;if(!S.dm||S.dm.d!=new Date().toDateString())S.dm={d:new Date().toDateString(),p:[0,0,0],c:0};
-const save=()=>{};
+const save=()=>{try{localStorage.setItem('lotusleap_unlocked',JSON.stringify(S))}catch(e){}};
 const curBest=()=>S.zen?(S.zBest||0):S.best,curBestPad=()=>S.zen?(S.zBestPad||0):S.bestPad;
 const FLAGS={
  en:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#b22234"/><path d="M0 3h30M0 7h30M0 11h30M0 15h30M0 19h30" stroke="#fff" stroke-width="1.6"/><rect width="13" height="11" fill="#3c3b6e"/></svg>',
