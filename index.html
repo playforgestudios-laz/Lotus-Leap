@@ -128,8 +128,8 @@ html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#143;fon
 const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d');
 const S={best:0,bestPad:0,zBest:0,zBestPad:0,coins:0,owned:[0,1],skin:1,hats:[0],hat:0,outfits:[0],outfit:0,jewels:[0],jewel:0,zen:false,ghost:false,bestRun:[],zBestRun:[],scene:0,sceneAuto:true,snd:1,gift:'',trails:[0],trail:0,lang:'',ach:[],bugs:0,dflips:0,dm:{d:'',p:[0,0,0],c:0}};
 try{Object.assign(S,JSON.parse(localStorage.getItem('lotusleap_unlocked')||'{}'))}catch(e){}
-S.owned=[0,1,2,3,4];S.hats=[0,1,2,3,4];S.outfits=[0,1,2,3,4,5,6,7,8];S.jewels=[0,1,2,3];S.trails=[0,1,2,3];if(!Array.isArray(S.ach))S.ach=[];if(S.coins<99999)S.coins=99999;if(S.hat==null)S.hat=0;if(S.outfit==null)S.outfit=0;if(S.jewel==null)S.jewel=0;if(S.best==null)S.best=0;if(S.bestPad==null)S.bestPad=0;if(S.zen==null)S.zen=false;if(S.ghost==null)S.ghost=false;if(!Array.isArray(S.bestRun))S.bestRun=[];if(!Array.isArray(S.zBestRun))S.zBestRun=[];if(S.zBest==null)S.zBest=0;if(S.zBestPad==null)S.zBestPad=0;if(!S.dm||S.dm.d!=new Date().toDateString())S.dm={d:new Date().toDateString(),p:[0,0,0],c:0};
-const save=()=>{if(window.__reset)return;try{localStorage.setItem('lotusleap_unlocked',JSON.stringify(S))}catch(e){try{const slim=Object.assign({},S,{bestRun:[],zBestRun:[]});localStorage.setItem('lotusleap_unlocked',JSON.stringify(slim))}catch(e2){}}};addEventListener('pagehide',save);
+S.owned=[0,1,2,3,4];S.hats=[0,1,2,3,4];S.outfits=[0,1,2,3,4,5,6,7,8];S.jewels=[0,1,2,3];S.trails=[0,1,2,3];S.ach=['first10','streak5','night','bug5','rich','dolphin'];if(S.coins<99999)S.coins=99999;if(S.hat==null)S.hat=0;if(S.outfit==null)S.outfit=0;if(S.jewel==null)S.jewel=0;if(S.best==null)S.best=0;if(S.bestPad==null)S.bestPad=0;if(S.zen==null)S.zen=false;if(S.ghost==null)S.ghost=false;if(!Array.isArray(S.bestRun))S.bestRun=[];if(!Array.isArray(S.zBestRun))S.zBestRun=[];if(S.zBest==null)S.zBest=0;if(S.zBestPad==null)S.zBestPad=0;if(!S.dm||S.dm.d!=new Date().toDateString())S.dm={d:new Date().toDateString(),p:[0,0,0],c:0};
+const save=()=>{try{localStorage.setItem('lotusleap_unlocked',JSON.stringify(S))}catch(e){try{const slim=Object.assign({},S,{bestRun:[],zBestRun:[]});localStorage.setItem('lotusleap_unlocked',JSON.stringify(slim))}catch(e2){}}};addEventListener('pagehide',save);
 const curBest=()=>S.zen?(S.zBest||0):S.best,curBestPad=()=>S.zen?(S.zBestPad||0):S.bestPad;
 const FLAGS={
  en:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.5"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6.5"/><path d="M15 0V20M0 10H30" stroke="#c8102e" stroke-width="3.6"/></svg>',
@@ -215,18 +215,162 @@ const DM_L={
 };
 const LD=()=>DM_L[S.lang]||DM_L.en;
 const GUIDE_L={
- en:{t:'Pond Guide',ok:'Got it!',items:[['🍃 → ←','Gentle Breeze','Appears in Rain, Petals, or at score 5+. Gently nudges your jump (shown in the dotted arc).'],['🌟','Gold Leaf','Awards 2x points and coins.'],['❄️','Bubble Leaf','Shields you from 1 water splash.'],['🏮','Best Lantern','Marks your previous best-run leaf.'],['🔥','Fever (5x Perfect)','Golden glow and 2x coins.'],['🐞','Bugs & Bubbles','Mid-air bugs (+3) or tap/leap bubbles (+4).']]},
- hi:{t:'तालाब गाइड',ok:'समझ गया!',items:[['🍃 → ←','हल्की हवा','बारिश, पंखुड़ियों या 5+ स्कोर पर दिखती है। छलांग को हल्का मोड़ती है (बिंदु-रेखा में दिखता है)।'],['🌟','सुनहरा पत्ता','2x अंक और सिक्के मिलते हैं।'],['❄️','बबल पत्ता','1 बार पानी में गिरने से बचाता है।'],['🏮','सर्वश्रेष्ठ लालटेन','आपके पिछले सर्वश्रेष्ठ पत्ते को दिखाती है।'],['🔥','फीवर (5x परफेक्ट)','सुनहरी चमक और 2x सिक्के।'],['🐞','कीट और बुलबुले','हवा में कीट (+3) या बुलबुले (+4)।']]},
- es:{t:'Guía del Estanque',ok:'¡Entendido!',items:[['🍃 → ←','Brisa Suave','Aparece con Lluvia, Pétalos o 5+ puntos. Empuja un poco tu salto (incluido en el arco).'],['🌟','Hoja Dorada','Da el doble de puntos y monedas.'],['❄️','Hoja Burbuja','Te protege de 1 caída al agua.'],['🏮','Farol Récord','Marca la hoja de tu mejor racha.'],['🔥','Fiebre (5x Perfecto)','Brillo dorado y monedas x2.'],['🐞','Insectos y Burbujas','Insectos (+3) o burbujas (+4).']]},
- fr:{t:'Guide de l’Étang',ok:'Compris !',items:[['🍃 → ←','Brise Douce','Apparaît sous la Pluie, les Pétales ou dès 5 pts. Décale légèrement le saut (visible sur l’arc).'],['🌟','Feuille Dorée','Double les points et les pièces.'],['❄️','Feuille Bulle','Protège contre 1 chute dans l’eau.'],['🏮','Lanterne Record','Marque la feuille de ton meilleur score.'],['🔥','Fièvre (5x Parfait)','Lueur dorée et pièces x2.'],['🐞','Insectes & Bulles','Insectes (+3) ou bulles (+4).']]},
- ja:{t:'池ガイド',ok:'わかった！',items:[['🍃 → ←','そよ風','雨・花びら・スコア5以上で出現。ジャンプを少し押し流します（点線に表示）。'],['🌟','金の葉','ポイントとコインが2倍！'],['❄️','バブルの葉','1回だけ落水を防ぎます。'],['🏮','ベスト灯籠','自己ベストの葉を示します。'],['🔥','フィーバー (5連続)','黄金のオーラ＆コイン2倍！'],['🐞','虫とバブル','空中の虫 (+3) やバブル (+4)。']]},
- de:{t:'Teich-Guide',ok:'Verstanden!',items:[['🍃 → ←','Sanfte Brise','Erscheint bei Regen, Blüten oder ab 5 Punkten. Lenkt den Sprung leicht ab (im Bogen sichtbar).'],['🌟','Goldblatt','Doppelte Punkte und Münzen.'],['❄️','Blasenblatt','Schützt vor 1 Wasser-Platscher.'],['🏮','Rekord-Laterne','Markiert das Blatt deines Rekords.'],['🔥','Fieber (5x Perfekt)','Goldener Schein & 2x Münzen.'],['🐞','Käfer & Blasen','Käfer (+3) oder Blasen (+4).']]},
- pt:{t:'Guia da Lagoa',ok:'Entendi!',items:[['🍃 → ←','Brisa Suave','Aparece na Chuva, Pétalas ou com 5+ pontos. Desvia de leve o salto (visível no arco).'],['🌟','Folha Dourada','Dobra os pontos e moedas.'],['❄️','Folha Bolha','Protege contra 1 queda na água.'],['🏮','Lanterna Recorde','Marca a folha do seu melhor recorde.'],['🔥','Febre (5x Perfeito)','Brilho dourado e moedas x2.'],['🐞','Insetos e Bolhas','Insetos (+3) ou bolhas (+4).']]},
- zh:{t:'池塘指南',ok:'知道了！',items:[['🍃 → ←','微风','在雨天、花瓣或5分以上出现，轻推跳跃方向（虚线已包含）。'],['🌟','金叶','双倍得分与金币。'],['❄️','泡泡叶','抵挡1次落水。'],['🏮','最佳灯笼','标记你最高纪录的那片荷叶。'],['🔥','狂热 (5连完美)','金色光环与双倍金币。'],['🐞','虫子与泡泡','空中捕虫 (+3) 或泡泡 (+4)。']]},
- ko:{t:'연못 가이드',ok:'알겠어요!',items:[['🍃 → ←','산들바람','비, 꽃잎 또는 5점 이상에서 등장. 점프를 살짝 밀어줍니다 (점선에 표시).'],['🌟','황금 잎','점수와 코인 2배!'],['❄️','버블 잎','물 빠짐 1회 방어.'],['🏮','최고 등불','이전 최고 기록 잎을 표시합니다.'],['🔥','피버 (5연속 퍼펙트)','황금 빛과 코인 2배!'],['🐞','벌레와 버블','공중 벌레 (+3) 또는 버블 (+4).']]},
- it:{t:'Guida dello Stagno',ok:'Capito!',items:[['🍃 → ←','Brezza Leggera','Appare con Pioggia, Petali o da 5+ punti. Sposta di poco il salto (già nell’arco).'],['🌟','Foglia d’Oro','Raddoppia punti e monete.'],['❄️','Foglia Bolla','Protegge da 1 caduta in acqua.'],['🏮','Lanterna Record','Segna la foglia del tuo record.'],['🔥','Febbre (5x Perfetto)','Bagliore dorato e monete x2.'],['🐞','Insetti e Bolle','Insetti (+3) o bolle (+4).']]},
- ar:{t:'دليل البركة',ok:'فهمت!',items:[['🍃 → ←','نسيم لطيف','يظهر مع المطر أو البتلات أو عند 5+ نقاط. يدفع القفزة قليلاً (موضح في القوس).'],['🌟','ورقة ذهبية','نقاط وعملات مضاعفة.'],['❄️','ورقة الفقاعة','تحميك من السقوط في الماء مرة واحدة.'],['🏮','فانوس الرقم القياسي','يشير إلى ورقة أفضل نتيجة لك.'],['🔥','حمى (5x ممتاز)','توهج ذهبي وعملات x2.'],['🐞','الحشرات والفقاعات','حشرات (+3) أو فقاعات (+4).']]},
- ru:{t:'Гид по пруду',ok:'Понятно!',items:[['🍃 → ←','Лёгкий ветер','Появляется в дождь, при лепестках или с 5+ очков. Слегка сдвигает прыжок (учтено в дуге).'],['🌟','Золотой лист','Удваивает очки и монеты.'],['❄️','Пузырь-лист','Спасает от 1 падения в воду.'],['🏮','Фонарь рекорда','Отмечает лист лучшего забега.'],['🔥','Лихорадка (5x Идеально)','Золотое сияние и x2 монет.'],['🐞','Жуки и пузыри','Жуки (+3) или пузыри (+4).']]}
+ en:{t:'Pond Guide',ok:'Got it!',items:[
+  ['🎯','Tap to Jump','Tap anywhere (or Space/Up) as the power bar fills to match the dotted arc. Land near the center for a Perfect!'],
+  ['🍃 → ←','Gentle Breeze','Appears in Rain, Petals, or at score 5+. Gently nudges your jump (shown in the dotted arc).'],
+  ['🌟','Gold Leaf','Awards 2x points and coins.'],
+  ['❄️','Bubble Leaf','Shields you from 1 water splash.'],
+  ['🍄','Bouncy Mushroom','Springs you high across 2 leaves (+3 pts, +4 coins).'],
+  ['🧲 🍀 ❄️','Pond Powerups','Magnet pulls coins & bugs (10s), Clover gives 2x coins (12s), Snowflake slows the power bar (10s).'],
+  ['💧','Geyser Boost','Touch a bubbling water spout mid-jump to launch +42 higher and farther!'],
+  ['🔥','Fever (5x Perfect)','5 Perfects in a row trigger a golden glow and 2x coins.'],
+  ['🏮','Best Lantern','Marks your previous best-run leaf.'],
+  ['🐞 🌈 🌠','Bugs & Sky Wonders','Catch bugs (+3), bubbles (+4), post-rain Rainbow Stars (+5), Fireflies (+5), or tap Twilight Shooting Stars (+5).'],
+  ['🧘 👗','Zen Mode & Dressing Room','Play Zen Mode for infinite hearts, and style your frog with outfits, hats & jewelry in the Dressing Room!']
+ ]},
+ hi:{t:'तालाब गाइड',ok:'समझ गया!',items:[
+  ['🎯','छलांग कैसे लगाएँ','पावर बार भरने पर कहीं भी टैप करें (या Space/Up दबाएँ) ताकि बिंदु-रेखा अगले पत्ते पर जाए। बीच में उतरने पर Perfect!'],
+  ['🍃 → ←','हल्की हवा','बारिश, पंखुड़ियों या 5+ स्कोर पर दिखती है। छलांग को हल्का मोड़ती है (बिंदु-रेखा में दिखता है)।'],
+  ['🌟','सुनहरा पत्ता','2x अंक और सिक्के मिलते हैं।'],
+  ['❄️','बबल पत्ता','1 बार पानी में गिरने से बचाता है।'],
+  ['🍄','उछाल मशरूम','मेंढक को 2 पत्तों के पार ऊँची छलांग दिलाता है (+3 अंक, +4 सिक्के)।'],
+  ['🧲 🍀 ❄️','पावर-अप','मैग्नेट सिक्के/कीट खींचता है (10s), क्लोवर 2x सिक्के देता है (12s), स्नोफ्लेक बार धीमा करता है (10s)।'],
+  ['💧','गीज़र उछाल','हवा में उछलते हुए पानी के फव्वारे को छूने पर +42 ऊँचाई और दूरी मिलती है!'],
+  ['🔥','फीवर (5x परफेक्ट)','लगातार 5 परफेक्ट छलांग पर सुनहरी चमक और 2x सिक्के।'],
+  ['🏮','सर्वश्रेष्ठ लालटेन','आपके पिछले सर्वश्रेष्ठ पत्ते को दिखाती है।'],
+  ['🐞 🌈 🌠','कीट और अजूबे','कीट (+3), बुलबुले (+4), इंद्रधनुष तारे (+5), जुगनू (+5) पकड़ें या टूटते तारे (+5) टैप करें।'],
+  ['🧘 👗','ज़ेन मोड और ड्रेसिंग रूम','अनंत दिलों के लिए ज़ेन मोड खेलें और ड्रेसिंग रूम में पोशाक व गहने सजाएँ!']
+ ]},
+ es:{t:'Guía del Estanque',ok:'¡Entendido!',items:[
+  ['🎯','Cómo Saltar','Toca en cualquier lugar (o Espacio/Arriba) cuando la barra llene el arco. ¡Cae en el centro para un Perfect!'],
+  ['🍃 → ←','Brisa Suave','Aparece con Lluvia, Pétalos o 5+ puntos. Empuja un poco tu salto (incluido en el arco).'],
+  ['🌟','Hoja Dorada','Da el doble de puntos y monedas.'],
+  ['❄️','Hoja Burbuja','Te protege de 1 caída al agua.'],
+  ['🍄','Hongo Saltarín','Te impulsa alto sobre 2 hojas (+3 pts, +4 monedas).'],
+  ['🧲 🍀 ❄️','Potenciadores','Imán atrae monedas/bichos (10s), Trébol da monedas x2 (12s), Copo frena la barra (10s).'],
+  ['💧','Impulso Géiser','¡Toca un chorro de agua en el aire para saltar +42 más alto y lejos!'],
+  ['🔥','Fiebre (5x Perfecto)','5 Perfectos seguidos dan brillo dorado y monedas x2.'],
+  ['🏮','Farol Récord','Marca la hoja de tu mejor racha.'],
+  ['🐞 🌈 🌠','Bichos y Cielo','Atrapa bichos (+3), burbujas (+4), Estrellas Arcoíris (+5), Luciérnagas (+5) o Estrellas Fugaces (+5).'],
+  ['🧘 👗','Modo Zen y Vestidor','Juega Modo Zen con corazones infinitos y viste a tu rana en el Vestidor.']
+ ]},
+ fr:{t:'Guide de l’Étang',ok:'Compris !',items:[
+  ['🎯','Comment Sauter','Touche l’écran (ou Espace/Haut) quand la jauge suit l’arc pointillé. Vise le centre pour un Parfait !'],
+  ['🍃 → ←','Brise Douce','Apparaît sous la Pluie, les Pétales ou dès 5 pts. Décale légèrement le saut (visible sur l’arc).'],
+  ['🌟','Feuille Dorée','Double les points et les pièces.'],
+  ['❄️','Feuille Bulle','Protège contre 1 chute dans l’eau.'],
+  ['🍄','Champignon Rebond','Propulse haut par-dessus 2 feuilles (+3 pts, +4 pièces).'],
+  ['🧲 🍀 ❄️','Bonus','Aimant attire pièces/insectes (10s), Trèfle donne pièces x2 (12s), Flocon ralentit la jauge (10s).'],
+  ['💧','Boost Geyser','Touche un jet d’eau en vol pour gagner +42 en hauteur et distance !'],
+  ['🔥','Fièvre (5x Parfait)','5 Parfaits de suite activent la lueur dorée et les pièces x2.'],
+  ['🏮','Lanterne Record','Marque la feuille de ton meilleur score.'],
+  ['🐞 🌈 🌠','Insectes & Ciel','Attrape insectes (+3), bulles (+4), Étoiles Arc-en-ciel (+5), Lucioles (+5) ou Étoiles Filantes (+5).'],
+  ['🧘 👗','Mode Zen & Dressing','Joue en Mode Zen avec vies infinies et habille ta grenouille dans le Dressing !']
+ ]},
+ ja:{t:'池ガイド',ok:'わかった！',items:[
+  ['🎯','ジャンプのやり方','パワーバーが点線の弧に合うようにタップ（またはSpace/↑）。中央に着地するとPerfect！'],
+  ['🍃 → ←','そよ風','雨・花びら・スコア5以上で出現。ジャンプを少し押し流します（点線に表示）。'],
+  ['🌟','金の葉','ポイントとコインが2倍！'],
+  ['❄️','バブルの葉','1回だけ落水を防ぎます。'],
+  ['🍄','ジャンプキノコ','葉2枚分を大ジャンプ（+3点、+4コイン）。'],
+  ['🧲 🍀 ❄️','パワーアップ','磁石でコイン吸引(10秒)、四葉でコイン2倍(12秒)、雪でバー減速(10秒)。'],
+  ['💧','間欠泉ブースト','空中で水柱に触れると高さ・飛距離が+42アップ！'],
+  ['🔥','フィーバー (5連続)','5連続Perfectで黄金のオーラ＆コイン2倍！'],
+  ['🏮','ベスト灯籠','自己ベストの葉を示します。'],
+  ['🐞 🌈 🌠','虫と空のボーナス','虫(+3)、バブル(+4)、虹のスター(+5)、ホタル(+5)、流れ星タップ(+5)。'],
+  ['🧘 👗','禅モード＆きせかえ','無限ハートの禅モードやきせかえルームで衣装やアクセサリーを楽しもう！']
+ ]},
+ de:{t:'Teich-Guide',ok:'Verstanden!',items:[
+  ['🎯','So springst du','Tippe (oder Leertaste/Hoch), wenn der Balken zum Bogen passt. Mitte = Perfekt!'],
+  ['🍃 → ←','Sanfte Brise','Erscheint bei Regen, Blüten oder ab 5 Punkten. Lenkt den Sprung leicht ab (im Bogen sichtbar).'],
+  ['🌟','Goldblatt','Doppelte Punkte und Münzen.'],
+  ['❄️','Blasenblatt','Schützt vor 1 Wasser-Platscher.'],
+  ['🍄','Sprungpilz','Katapultiert dich hoch über 2 Blätter (+3 Pkt, +4 Münzen).'],
+  ['🧲 🍀 ❄️','Power-Ups','Magnet zieht Münzen an (10s), Klee gibt 2x Münzen (12s), Schneeflocke bremst den Balken (10s).'],
+  ['💧','Geysir-Schub','Berühre eine Wasserfontäne im Flug für +42 Höhe & Weite!'],
+  ['🔥','Fieber (5x Perfekt)','5 Perfekte in Folge geben goldenen Schein & 2x Münzen.'],
+  ['🏮','Rekord-Laterne','Markiert das Blatt deines Rekords.'],
+  ['🐞 🌈 🌠','Käfer & Himmel','Fange Käfer (+3), Blasen (+4), Regenbogen-Sterne (+5), Glühwürmchen (+5) oder Sternschnuppen (+5).'],
+  ['🧘 👗','Zen-Modus & Ankleide','Unendlich Herzen im Zen-Modus und Outfits, Hüte & Schmuck in der Ankleide!']
+ ]},
+ pt:{t:'Guia da Lagoa',ok:'Entendi!',items:[
+  ['🎯','Como Pular','Toque na tela (ou Espaço/Cima) quando a barra alinhar com o arco. Caia no centro para Perfeito!'],
+  ['🍃 → ←','Brisa Suave','Aparece na Chuva, Pétalas ou com 5+ pontos. Desvia de leve o salto (visível no arco).'],
+  ['🌟','Folha Dourada','Dobra os pontos e moedas.'],
+  ['❄️','Folha Bolha','Protege contra 1 queda na água.'],
+  ['🍄','Cogumelo Elástico','Impulsiona alto por cima de 2 folhas (+3 pts, +4 moedas).'],
+  ['🧲 🍀 ❄️','Poderes','Imã atrai moedas/insetos (10s), Trevo dá moedas x2 (12s), Floco desacelera a barra (10s).'],
+  ['💧','Impulso Gêiser','Toque em um jato d’água no ar para ganhar +42 de altura e distância!'],
+  ['🔥','Febre (5x Perfeito)','5 Perfeitos seguidos ativam brilho dourado e moedas x2.'],
+  ['🏮','Lanterna Recorde','Marca a folha do seu melhor recorde.'],
+  ['🐞 🌈 🌠','Insetos e Céu','Pegue insetos (+3), bolhas (+4), Estrelas Arco-íris (+5), Vagalumes (+5) ou Estrelas Cadentes (+5).'],
+  ['🧘 👗','Modo Zen e Camarim','Jogue no Modo Zen com vidas infinitas e vista seu sapo no Camarim!']
+ ]},
+ zh:{t:'池塘指南',ok:'知道了！',items:[
+  ['🎯','如何跳跃','能量条对准虚线弧时点击屏幕（或按空格/上键）即可跳跃，落点越靠近中心越完美！'],
+  ['🍃 → ←','微风','在雨天、花瓣或5分以上出现，轻推跳跃方向（虚线已包含）。'],
+  ['🌟','金叶','双倍得分与金币。'],
+  ['❄️','泡泡叶','抵挡1次落水。'],
+  ['🍄','弹跳蘑菇','将你高高弹起跨越2片荷叶（+3分，+4金币）。'],
+  ['🧲 🍀 ❄️','池塘道具','磁铁吸取金币与虫子(10秒)，四叶草双倍金币(12秒)，雪花减慢能量条(10秒)。'],
+  ['💧','喷泉助推','跳跃途中触碰水柱可额外获得+42高度与距离！'],
+  ['🔥','狂热 (5连完美)','连续5次完美跳跃触发金色光环与双倍金币。'],
+  ['🏮','最佳灯笼','标记你最高纪录的那片荷叶。'],
+  ['🐞 🌈 🌠','虫子与奇观','捕捉虫子(+3)、泡泡(+4)、雨后彩虹星(+5)、萤火虫(+5)或点击流星(+5)。'],
+  ['🧘 👗','禅意模式与换装间','禅意模式拥有无限爱心，还可在换装间搭配服装、帽子与首饰！']
+ ]},
+ ko:{t:'연못 가이드',ok:'알겠어요!',items:[
+  ['🎯','점프 방법','게이지가 점선 호에 맞을 때 화면을 탭(또는 스페이스/위쪽 키)하세요. 중앙에 착지하면 퍼펙트!'],
+  ['🍃 → ←','산들바람','비, 꽃잎 또는 5점 이상에서 등장. 점프를 살짝 밀어줍니다 (점선에 표시).'],
+  ['🌟','황금 잎','점수와 코인 2배!'],
+  ['❄️','버블 잎','물 빠짐 1회 방어.'],
+  ['🍄','통통 버섯','잎 2개를 높이 뛰어넘게 해줍니다 (+3점, +4코인).'],
+  ['🧲 🍀 ❄️','파워업','자석은 코인/벌레를 끌어당기고(10초), 클로버는 코인 2배(12초), 눈송이는 게이지를 늦춥니다(10초).'],
+  ['💧','간헐천 부스트','점프 중 물기둥에 닿으면 높이와 거리가 +42 증가합니다!'],
+  ['🔥','피버 (5연속 퍼펙트)','5연속 퍼펙트 시 황금 빛과 코인 2배!'],
+  ['🏮','최고 등불','이전 최고 기록 잎을 표시합니다.'],
+  ['🐞 🌈 🌠','벌레와 보너스','벌레(+3), 버블(+4), 무지개 별(+5), 반딧불이(+5), 별똥별 탭(+5).'],
+  ['🧘 👗','젠 모드 & 드레스룸','무한 하트 젠 모드를 즐기고 드레스룸에서 의상과 장신구를 꾸며보세요!']
+ ]},
+ it:{t:'Guida dello Stagno',ok:'Capito!',items:[
+  ['🎯','Come Saltare','Tocca ovunque (o Spazio/Su) quando la barra raggiunge l’arco. Centra la foglia per un Perfetto!'],
+  ['🍃 → ←','Brezza Leggera','Appare con Pioggia, Petali o da 5+ punti. Sposta di poco il salto (già nell’arco).'],
+  ['🌟','Foglia d’Oro','Raddoppia punti e monete.'],
+  ['❄️','Foglia Bolla','Protegge da 1 caduta in acqua.'],
+  ['🍄','Fungo Elastico','Ti lancia in alto oltre 2 foglie (+3 punti, +4 monete).'],
+  ['🧲 🍀 ❄️','Potenziamenti','Calamita attira monete/insetti (10s), Quadrifoglio dà monete x2 (12s), Fiocco rallenta la barra (10s).'],
+  ['💧','Spinta Geyser','Tocca uno zampillo in volo per guadagnare +42 in altezza e distanza!'],
+  ['🔥','Febbre (5x Perfetto)','5 Perfetti di fila attivano bagliore dorato e monete x2.'],
+  ['🏮','Lanterna Record','Segna la foglia del tuo record.'],
+  ['🐞 🌈 🌠','Insetti e Meraviglie','Prendi insetti (+3), bolle (+4), Stelle Arcobaleno (+5), Lucciole (+5) o Stelle Cadenti (+5).'],
+  ['🧘 👗','Modalità Zen & Camerino','Gioca in Zen con cuori infiniti e personalizza la rana nel Camerino!']
+ ]},
+ ar:{t:'دليل البركة',ok:'فهمت!',items:[
+  ['🎯','طريقة القفز','انقر في أي مكان (أو مسافة/أعلى) عند امتلاء الشريط لمطابقة القوس. اهبط في المنتصف لقفزة مثالية!'],
+  ['🍃 → ←','نسيم لطيف','يظهر مع المطر أو البتلات أو عند 5+ نقاط. يدفع القفزة قليلاً (موضح في القوس).'],
+  ['🌟','ورقة ذهبية','نقاط وعملات مضاعفة.'],
+  ['❄️','ورقة الفقاعة','تحميك من السقوط في الماء مرة واحدة.'],
+  ['🍄','فطر نطاط','يقذفك عالياً فوق ورقتين (+3 نقاط، +4 عملات).'],
+  ['🧲 🍀 ❄️','تعزيزات البركة','المغناطيس يجذب العملات (10ث)، البرسيم يضاعف العملات (12ث)، الندفة تبطئ الشريط (10ث).'],
+  ['💧','دفعة النبع','المس نافورة الماء أثناء القفز لترتفع وتتقدم +42 إضافية!'],
+  ['🔥','حمى (5x ممتاز)','5 قفزات مثالية متتالية تمنحك توهجاً ذهبياً وعملات x2.'],
+  ['🏮','فانوس الرقم القياسي','يشير إلى ورقة أفضل نتيجة لك.'],
+  ['🐞 🌈 🌠','الحشرات وعجائب السماء','اصطد الحشرات (+3)، الفقاعات (+4)، نجوم قوس قزح (+5)، اليراعات (+5) أو الشهب (+5).'],
+  ['🧘 👗','وضع الزن وغرفة الملابس','العب وضع الزن بقلوب لا نهائية وزيّن ضفدعك في غرفة الملابس!']
+ ]},
+ ru:{t:'Гид по пруду',ok:'Понятно!',items:[
+  ['🎯','Как прыгать','Нажми в любом месте (или Пробел/Вверх), когда шкала совпадёт с дугой. Попади в центр для Идеально!'],
+  ['🍃 → ←','Лёгкий ветер','Появляется в дождь, при лепестках или с 5+ очков. Слегка сдвигает прыжок (учтено в дуге).'],
+  ['🌟','Золотой лист','Удваивает очки и монеты.'],
+  ['❄️','Пузырь-лист','Спасает от 1 падения в воду.'],
+  ['🍄','Прыгучий гриб','Высоко подбрасывает через 2 листа (+3 очка, +4 монеты).'],
+  ['🧲 🍀 ❄️','Усиления','Магнит притягивает монеты и жуков (10с), Клевер даёт x2 монет (12с), Снежинка замедляет шкалу (10с).'],
+  ['💧','Гейзер-прыжок','Коснись фонтана воды в полёте для +42 к высоте и дальности!'],
+  ['🔥','Лихорадка (5x Идеально)','5 идеальных прыжков подряд дают золотое сияние и x2 монет.'],
+  ['🏮','Фонарь рекорда','Отмечает лист лучшего забега.'],
+  ['🐞 🌈 🌠','Жуки и чудеса','Лови жуков (+3), пузыри (+4), Радужные звёзды (+5), Светлячков (+5) и Падающие звёзды (+5).'],
+  ['🧘 👗','Дзен-режим и Примерочная','Играй в Дзен с бесконечными сердцами и наряжай лягушку в Примерочной!']
+ ]}
 };
 const LG=()=>GUIDE_L[S.lang]||GUIDE_L.en;
 const FEAT_L={
@@ -1341,14 +1485,4 @@ $('wd-snap').onclick=()=>{au();tone(1046,.12,'sine',.2);const sc2=document.creat
 
 if(!SK[S.skin]||!S.owned.includes(S.skin))S.skin=0;
 rs();newGame();applyLang();if(!S.lang){$('menu').classList.add('hide');openLang()}else{openMenu(true)}requestAnimationFrame(loop);
-</script><button id="dbg-t" aria-label="Debug" style="position:fixed;left:8px;bottom:8px;z-index:30;opacity:.55;border:0;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer">🛠</button>
-<div id="dbg" class="hide" style="position:fixed;left:8px;bottom:52px;z-index:30;background:rgba(0,0,0,.8);color:#fff;padding:8px;border-radius:12px;display:flex;flex-direction:column;gap:6px;font:600 13px system-ui,sans-serif">
-<button class="ch" id="d-coin">+10000 coins</button><button class="ch" id="d-sc">+10 score</button><button class="ch" id="d-hp">Refill hearts</button><button class="ch" id="d-pond">Next pond</button><button class="ch" id="d-reset">Reset save</button></div>
-<script>
-$('dbg-t').onclick=()=>$('dbg').classList.toggle('hide');
-const dbg=(id,f)=>$(id).onclick=()=>{f();save();hud()};
-dbg('d-coin',()=>{S.coins+=10000});dbg('d-sc',()=>{const pv0=sc;sc+=10;milestone(pv0);updBest()});dbg('d-hp',()=>{hearts=3});
-dbg('d-pond',()=>{S.sceneAuto=false;prevScene=S.scene;S.scene=(S.scene+1)%SC.length;buildBg(true);if(st=='menu')scenes()});
-$('d-reset').onclick=()=>{window.__reset=1;localStorage.removeItem('lotusleap_unlocked');location.reload()};
-</script>
-</body></html>
+</script></body></html>
