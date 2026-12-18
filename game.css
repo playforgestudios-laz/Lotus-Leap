@@ -394,3 +394,20 @@ html,body,button,input,select,textarea{font-family:Fredoka,"Apple Color Emoji","
 #mp-guest-preview .mp-row b{font-size:16px!important;text-align:left}
 @media (min-width:700px){#mp-guest-preview #mp-settings-preview{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-height:520px){#mp-guest-preview .mp-row{padding:3px 8px!important}#mp-guest-preview .mp-row b{font-size:14px!important}#mp-guest-preview #mp-settings-preview{gap:4px;padding:2px!important;margin:2px 0!important}}
+
+/* ===== v2.10: no flicker scrollbars + read-more rules ===== */
+.mp-modal{overflow:hidden!important}
+.mp-modal .mp-card,.mp-modal .mp-card section,.mp-scroll,.mp-host-foot{overflow-x:hidden}
+.mp-host-foot{padding-left:4px;padding-right:4px}
+.mp-modal .mp-card section .play,.mp-modal .mp-card .play{animation-name:none}
+#mp-host-start.go,#mp-accept-settings:not(:disabled):not(.accepted){animation:mpGlow 1.4s ease-in-out infinite!important}
+@keyframes mpGlow{50%{box-shadow:0 0 0 4px rgba(255,255,255,.55),0 6px 18px rgba(214,50,120,.45)}}
+.mp-readmore{display:inline-block;font-weight:800;color:#0f7a56;text-decoration:underline;margin-left:4px;cursor:pointer}
+#mp-rules{overflow:hidden}
+.mp-rules-list{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:8px;text-align:start}
+.mp-rules-list li{background:#fff;border:1.5px solid #cfe5da;border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.mp-rules-list li b{color:#0f4a38;font-size:15px}
+.mp-rules-list li span{font-size:14px;color:#2d4a42}
+@media (max-height:520px){.mp-rules-list li{padding:5px 9px}.mp-rules-list li b{font-size:13px}.mp-rules-list li span{font-size:12px}}
+/* the card is zoomed by --uiz, so divide the viewport limit by it */
+.mp-modal .mp-card{max-height:calc((100vh - 20px) / var(--uiz,1));max-height:calc((100dvh - 20px) / var(--uiz,1))}
