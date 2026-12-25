@@ -3762,3 +3762,6 @@ html body #set-ov .set-body .srow2.set-links{grid-template-columns:repeat(3,minm
 html body #set-ov .ch.set-chip{min-width:0;min-height:44px;margin:0;border-radius:12px;white-space:normal}
 html body #set-ov #st-ok{min-height:46px;margin-top:14px!important}
 @media (max-height:520px){html body :is(#codex-ov,#set-ov) .ll-crest{display:none!important}html body #codex-ov .cx-wcard canvas{aspect-ratio:280/90}html body #codex-ov .cx-worlds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Tutorial step counter: dark, readable on the light box */
+html body #tut .tbox .tut-step{background:#146c4a!important;border:1px solid #0f5439!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;font-size:12px}
