@@ -5,7 +5,7 @@
  * - If the player is signed into a Y8 profile (authed === true), saves load from
  *   and persist to Y8 Cloud Save (saveData / loadData, key: 'save', throttled).
  * - If the player has NOT signed into / created a Y8 profile (guest), progress
- *   stays strictly in memory for the current session — never written to localStorage.
+ *   is saved in this browser (localStorage).
  * - Achievements and leaderboards are intentionally removed.
  * - Interstitial & Rewarded Ads (y.showAd) and lifecycle signals remain active.
  */
@@ -269,6 +269,74 @@
     }
   });
 
+  // Local save for guests, plus the Online / Local choice screen
+  const DISK = 'lotusleap_local_v1', CHOICE = 'lotusleap_save_choice';
+  const disk = {
+    get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+  };
+  const stored = safeJson(disk.get(DISK));
+  if (stored) {
+    memStore[LOCAL_KEY] = JSON.stringify(stored);
+    memTs = Number(stored._ts) || 0;
+  }
+  const writeDisk = (v) => {
+    const next = safeJson(v);
+    if (!next) return;
+    if (!hasMeaningfulProgress(next) && hasMeaningfulProgress(safeJson(disk.get(DISK)))) return;
+    next._ts = Date.now();
+    disk.set(DISK, JSON.stringify(next));
+  };
+  const askSaveMode = () => {
+    if (authed || disk.get(CHOICE) === 'local') return;
+    const box = document.createElement('div');
+    box.id = 'save-choice';
+    box.innerHTML = `<style>
+#save-choice{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(4,18,22,.8);font-family:Fredoka,system-ui,sans-serif}
+#save-choice .p{position:relative;display:flex;gap:12px;width:min(440px,94vw)}
+#save-choice .c{flex:1;display:flex;flex-direction:column;gap:10px;padding:18px 10px;border-radius:20px;border:2px solid #ffd76a;background:#10383a;color:#fff;text-align:center}
+#save-choice b{font-size:20px;color:#ffe89e}
+#save-choice span{flex:1;font-size:13px}
+#save-choice button{border:0;border-radius:999px;padding:11px;font:700 15px Fredoka,system-ui,sans-serif;color:#fff;background:#e8468c;cursor:pointer}
+#save-choice .x{position:absolute;right:-4px;top:-44px;width:36px;height:36px;padding:0}
+</style><div class="p" role="dialog" aria-modal="true" aria-label="Choose how to save">
+<div class="c"><b>Online save</b><span>Log in to Y8 to keep your progress on any device.</span><button type="button" data-a="online">Log in</button></div>
+<div class="c"><b>Local save</b><span>Progress is saved in this browser only.</span><button type="button" data-a="local">Select</button></div>
+<button type="button" class="x" data-a="close" aria-label="Close">✕</button></div>`;
+    document.body.appendChild(box);
+    const timer = setInterval(() => { if (authed) done(); }, 500);
+    const done = () => { clearInterval(timer); box.remove(); };
+    box.addEventListener('pointerdown', (e) => e.stopPropagation());
+    box.addEventListener('click', (e) => {
+      const a = e.target.dataset && e.target.dataset.a;
+      if (a === 'online') { tryInit(); try { y && y.login(); } catch {} }
+      if (a === 'local') { disk.set(CHOICE, 'local'); done(); }
+      if (a === 'close') done();
+    });
+  };
+  window.addEventListener('load', () => setTimeout(askSaveMode, 2500));
+
+  // "Y8 account" row in Settings, so Local save players can still log in
+  const addLoginRow = () => {
+    const links = document.querySelector('#set-ov .set-links');
+    if (!links || document.getElementById('s-y8')) return;
+    const grp = document.createElement('div');
+    grp.className = 'set-grp set-grp-full';
+    grp.style.cssText = 'grid-column:1/-1;width:100%';
+    grp.innerHTML = '<button type="button" class="ch set-row" id="s-y8"><span class="sr-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="#ffe89e"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0z"/></svg></span><span class="sr-tx"><span class="sr-lbl">Y8 account</span><span class="sr-sub"></span></span></button>';
+    links.before(grp);
+    const btn = grp.firstChild, sub = btn.querySelector('.sr-sub');
+    const show = () => { const t = authed ? 'Signed in · Online save on' : 'Log in to save online'; if (sub.textContent !== t) sub.textContent = t; };
+    show();
+    setInterval(show, 1000);
+    btn.addEventListener('click', () => {
+      if (authed) return;
+      tryInit();
+      try { y && y.login(); } catch {}
+    });
+  };
+  window.addEventListener('load', () => setTimeout(addLoginRow, 1000));
+
   // Compatibility adapter consumed by game.js (CG)
   window.CrazyGames = {
     SDK: {
@@ -309,6 +377,7 @@
         setItem: (k, v) => {
           const prev = Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
           memStore[k] = v;
+          if (k === LOCAL_KEY) writeDisk(v);
           if (k === LOCAL_KEY && prev !== v) {
             if (cloudSynced || hasMeaningfulProgress(safeJson(v))) {
               memTs = Date.now();
