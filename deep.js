@@ -254,7 +254,7 @@ const defeatBoss=(d,b,x)=>{
     S.bossKills&&typeof S.bossKills=="object"||(S.bossKills={});
     S.bossKills[b.id]=(S.bossKills[b.id]||0)+1;
     if(b.id==="octo"){S.octoKills=(S.octoKills||0)+1;S.hard&&(S.octoHardKills=(S.octoHardKills||0)+1)}
-    window.unlockBossLoot&&window.unlockBossLoot(b.id);window.CG&&window.CG.happy&&window.CG.happy();window.Y8Bridge&&window.Y8Bridge.awardAchievement(b.id,BOSS_DEFS[b.id].name);
+    window.unlockBossLoot&&window.unlockBossLoot(b.id);window.CG&&window.CG.happy&&window.CG.happy();
     const nextIdx=BOSS_ORDER.indexOf(b.id)+1;
     if(nextIdx<BOSS_ORDER.length&&bossKillsOf(BOSS_ORDER[nextIdx])===0){
       pop("Unlocked: "+BOSS_DEFS[BOSS_ORDER[nextIdx]].name+"!",W*.5,112);
@@ -289,7 +289,7 @@ updateDive=dt=>{
     else if(it.kind=="chest")coins(120,it.x,it.y,"Treasure! "),treasureSnd(),!S.zen&&!MP.active&&(S.chestCnt=(S.chestCnt||0)+1,save(),checkAch());
     else coins(it.kind=="pearl"?8:it.kind=="star"?5:4,it.x,it.y),score(1),tone(880,.15,"sine",.16,1240);
   });
-  window.compactArr?compactArr(diveItems,it=>!it.got&&it.x>-60):diveItems=diveItems.filter(it=>!it.got&&it.x>-60);
+  window.compactArr?compactArr(diveItems,it=>!it.got&&it.x>-60&&(!S.zen||it.kind==="air")):diveItems=diveItems.filter(it=>!it.got&&it.x>-60&&(!S.zen||it.kind==="air"));
   while(diveItems.length<10)spawnDiveObj();
   (d.ptT-=dt)<0&&(d.ptT=2,score(1));
   (d.airT-=dt)<0&&(d.airT=9,diveItems.push({x:W+60,y:midY(),kind:"air",ph:0,got:0}));
@@ -1602,15 +1602,12 @@ const drawOverworldCardArt=(ctx,w,h,t)=>{
   if(typeof drawLandAnimal==="function"){
     ctx.save(),ctx.translate(w*.22,h*.57),ctx.scale(1.18,1.18),drawLandAnimal(ctx,4,0,0,t,1.2),ctx.restore();
   }
-  // Tiny leaping koi & dragonfly
-  const dx=w*.62+Math.sin(t*2.2)*26,dy=h*.34+Math.cos(t*4.1)*7;
-  ctx.strokeStyle="rgba(220,255,255,.85)",ctx.lineWidth=2;
-  ctx.beginPath(),ctx.ellipse(dx-4,dy-4,7,2.6,-.4+Math.sin(t*28)*.25,0,7),ctx.ellipse(dx+4,dy-4,7,2.6,.4-Math.sin(t*28)*.25,0,7),ctx.stroke();
-  ctx.fillStyle="#22d3ee",ctx.beginPath(),ctx.ellipse(dx,dy,7,2.4,0,0,7),ctx.fill();
-  const kx=w*.74,ky=h*.76+Math.sin(t*2.6)*4;
-  ctx.fillStyle="#ff7b2e",ctx.beginPath(),ctx.ellipse(kx,ky,16,6.5,Math.sin(t*2.6)*.08,0,7),ctx.fill();
-  ctx.fillStyle="#fff",ctx.beginPath(),ctx.ellipse(kx+3,ky,5,4.5,0,0,7),ctx.fill();
-  ctx.fillStyle="#ff7b2e",ctx.beginPath(),ctx.moveTo(kx-14,ky),ctx.lineTo(kx-24,ky-7+Math.sin(t*8)*2),ctx.lineTo(kx-24,ky+7+Math.sin(t*8)*2),ctx.closePath(),ctx.fill();
+  // Live in-game Dragonfly & Golden Koi
+  const R=window.LL_RENDER;
+  if(R){
+    ctx.save(),ctx.translate(w*.62+Math.sin(t*2.2)*20,h*.32+Math.cos(t*4.1)*5),ctx.scale(1.25,1.25),R.drawDragonfly(ctx,t),ctx.restore();
+    ctx.save(),ctx.translate(w*.72,h*.78+Math.sin(t*2.4)*3),ctx.scale(.34,.34),ctx.drawImage(R.goldSp,-110,-52),ctx.restore();
+  }
 };
 
 const drawUnderwaterCardArt=(ctx,w,h,t)=>{
@@ -1636,12 +1633,10 @@ const drawUnderwaterCardArt=(ctx,w,h,t)=>{
     ctx.save();
     octo(w*.62,h*.56,22,0,0,t,1);
     ctx.restore();
-    // Mini glowing moon jelly
-    ctx.save(),ctx.translate(w*.22,h*.48+Math.sin(t*2.4)*7);
-    const p=Math.sin(t*3.5);ctx.scale(1+p*.07,1-p*.07);
-    for(let i=-2;i<=2;i++)path("rgba(155,215,255,.6)",1.5,i*4,6,i*5+Math.sin(t*3+i)*4,18,i*3,30);
-    ell(0,0,14,11,"rgba(150,210,255,.82)"),ell(-3,-3,4.5,3,"rgba(255,255,255,.55)");
-    ctx.restore();
+    // Live in-game Moon Jellyfish
+    if(window.LL_RENDER&&window.LL_RENDER.drawJelly){
+      ctx.save(),ctx.translate(w*.22,h*.5+Math.sin(t*2.2)*6),ctx.scale(.68,.68),window.LL_RENDER.drawJelly(ctx,t,0.1),ctx.restore();
+    }
   }finally{g=oldG}
 };
 
@@ -1702,6 +1697,7 @@ const drawOverworldBg=(ctx,ent,w,h,known,t)=>{
 
 const drawOverworldEntity=(ctx,ent,cx,cy,s,t)=>{
   const id=ent.id;
+  const R=window.LL_RENDER;
   if(ent.cat==="biome"&&typeof drawLandAnimal==="function"){
     ctx.translate(cx,cy+s*1.25),ctx.scale(s*.115,s*.115);
     drawLandAnimal(ctx,ent.scId,0,0,t,1.3);
@@ -1709,145 +1705,51 @@ const drawOverworldEntity=(ctx,ent,cx,cy,s,t)=>{
   }
   ctx.translate(cx,cy);
   const k=s/30;
-  ctx.scale(k,k);
-  if(id==="o_koi"||id==="o_goldkoi"){
-    const gold=id==="o_goldkoi";
-    const swim=Math.sin(t*5.5);
-    ctx.rotate(Math.sin(t*2.8)*.06);
-    ctx.fillStyle="rgba(0,30,45,.25)",ctx.beginPath(),ctx.ellipse(2,18,32,9,0,0,7),ctx.fill();
-    // Tail & side fins
-    ctx.fillStyle=gold?"#fde047":"#fff4ec";
-    ctx.beginPath(),ctx.moveTo(-26,0),ctx.lineTo(-44,-14+swim*5),ctx.quadraticCurveTo(-36,0,-44,14+swim*5),ctx.closePath(),ctx.fill();
-    ctx.beginPath(),ctx.ellipse(4,-14,10,5,-.6+swim*.1,0,7),ctx.ellipse(4,14,10,5,.6-swim*.1,0,7),ctx.fill();
-    // Body
-    const bd=ctx.createLinearGradient(-28,-12,28,12);
-    if(gold){bd.addColorStop(0,"#ca8a04"),bd.addColorStop(.45,"#fde047"),bd.addColorStop(.8,"#f59e0b"),bd.addColorStop(1,"#fef08a");}
-    else{bd.addColorStop(0,"#fff7ed"),bd.addColorStop(.4,"#ff7828"),bd.addColorStop(.78,"#fff7ed"),bd.addColorStop(1,"#ea580c");}
-    ctx.fillStyle=bd,ctx.beginPath(),ctx.ellipse(0,0,30,13,0,0,7),ctx.fill();
-    if(!gold){
-      ctx.fillStyle="#ea580c",ctx.beginPath(),ctx.ellipse(-6,-4,9,6,-.2,0,7),ctx.ellipse(12,3,7,4.5,.3,0,7),ctx.fill();
-    }else{
-      ctx.fillStyle="rgba(255,255,255,.55)",ctx.beginPath(),ctx.ellipse(6,-5,12,3.2,-.1,0,7),ctx.fill();
-    }
-    // Eyes & barbels
-    ctx.fillStyle="#111827",ctx.beginPath(),ctx.arc(21,-5,2.5,0,7),ctx.arc(21,5,2.5,0,7),ctx.fill();
-    ctx.fillStyle="#fff",ctx.beginPath(),ctx.arc(20.2,-5.8,1,0,7),ctx.arc(20.2,4.2,1,0,7),ctx.fill();
-    ctx.strokeStyle=gold?"#fde68a":"#fdba74",ctx.lineWidth=1.4;
-    ctx.beginPath(),ctx.moveTo(28,-4),ctx.quadraticCurveTo(36,-10,39,-6),ctx.moveTo(28,4),ctx.quadraticCurveTo(36,10,39,6),ctx.stroke();
+  if(id==="o_koi"&&R){
+    ctx.rotate(Math.sin(t*2.4)*.05);
+    ctx.scale(k*2.9,k*2.9);
+    R.drawPondKoi(ctx,1,t);
+  }else if(id==="o_goldkoi"&&R){
+    ctx.rotate(Math.sin(t*2.2)*.05);
+    const sc=k*.48;
+    ctx.scale(sc,sc);
+    ctx.drawImage(R.goldSp,-110,-52);
   }else if(id==="o_snap"){
-    const snap=Math.sin(t*5)*.14;
-    ctx.rotate(-.25+Math.sin(t*2.6)*.1);
-    ctx.fillStyle="#0f766e",ctx.beginPath(),ctx.moveTo(-26,0),ctx.lineTo(-42,-15),ctx.lineTo(-34,0),ctx.lineTo(-42,15),ctx.closePath(),ctx.fill();
-    ctx.fillStyle="#0d9488",ctx.beginPath(),ctx.moveTo(-10,-15),ctx.lineTo(-2,-28),ctx.lineTo(12,-14),ctx.closePath(),ctx.fill();
-    const bd=ctx.createLinearGradient(0,-16,0,16);
-    bd.addColorStop(0,"#115e59"),bd.addColorStop(.55,"#14b8a6"),bd.addColorStop(1,"#ccfbf1");
-    ctx.fillStyle=bd,ctx.beginPath(),ctx.ellipse(0,0,28,16,0,0,7),ctx.fill();
-    // Open jaw & teeth
-    ctx.save(),ctx.translate(18,2),ctx.rotate(-snap);
-    ctx.fillStyle="#7f1d1d",ctx.beginPath(),ctx.moveTo(0,-7),ctx.lineTo(22,-11),ctx.lineTo(22,11),ctx.lineTo(0,7),ctx.closePath(),ctx.fill();
-    ctx.fillStyle="#fff";
-    for(let i=0;i<3;i++)ctx.beginPath(),ctx.moveTo(5+i*5,-7),ctx.lineTo(7.5+i*5,-1),ctx.lineTo(10+i*5,-7),ctx.fill(),ctx.beginPath(),ctx.moveTo(5+i*5,7),ctx.lineTo(7.5+i*5,1),ctx.lineTo(10+i*5,7),ctx.fill();
-    ctx.restore();
-    ctx.fillStyle="#fef08a",ctx.beginPath(),ctx.arc(14,-6,4,0,7),ctx.fill();
-    ctx.fillStyle="#0f172a",ctx.beginPath(),ctx.ellipse(14.5,-6,1.5,3,0,0,7),ctx.fill();
-  }else if(id==="o_dolphin"){
-    ctx.translate(0,Math.sin(t*3)*4),ctx.rotate(-.22+Math.sin(t*3)*.12);
-    ctx.fillStyle="#0284c7",ctx.beginPath(),ctx.moveTo(-6,-14),ctx.quadraticCurveTo(-18,-30,-22,-11),ctx.closePath(),ctx.fill();
-    ctx.beginPath(),ctx.moveTo(-30,2),ctx.lineTo(-44,-12),ctx.lineTo(-37,2),ctx.lineTo(-44,14),ctx.closePath(),ctx.fill();
-    const bd=ctx.createLinearGradient(0,-16,0,16);
-    bd.addColorStop(0,"#0369a1"),bd.addColorStop(.55,"#38bdf8"),bd.addColorStop(1,"#e0f2fe");
-    ctx.fillStyle=bd,ctx.beginPath(),ctx.ellipse(0,0,32,14,0,0,7),ctx.fill();
-    ctx.beginPath(),ctx.ellipse(30,3,13,5,.08,0,7),ctx.fill();
-    ctx.fillStyle="#0284c7",ctx.beginPath(),ctx.moveTo(2,8),ctx.quadraticCurveTo(-4,24,-14,16),ctx.lineTo(-4,6),ctx.closePath(),ctx.fill();
-    ctx.fillStyle="#0f172a",ctx.beginPath(),ctx.arc(20,-3,2.4,0,7),ctx.fill();
-    ctx.fillStyle="#fff",ctx.beginPath(),ctx.arc(19.2,-3.8,.9,0,7),ctx.fill();
-  }else if(id==="o_turtle"){
-    const fl=Math.sin(t*3.2)*.2;
-    ctx.fillStyle="#4d7c0f";
-    ctx.beginPath(),ctx.ellipse(12,-14,11,5.5,.7+fl,0,7),ctx.ellipse(12,14,11,5.5,-.7-fl,0,7),ctx.fill();
-    ctx.beginPath(),ctx.ellipse(-18,-12,8,4,-.6,0,7),ctx.ellipse(-18,12,8,4,.6,0,7),ctx.fill();
-    ctx.beginPath(),ctx.ellipse(27,0,10,7,0,0,7),ctx.fill();
-    const sh=ctx.createRadialGradient(-4,-5,3,-2,0,24);
-    sh.addColorStop(0,"#84cc16"),sh.addColorStop(.65,"#3f6212"),sh.addColorStop(1,"#1a2e05");
-    ctx.fillStyle=sh,ctx.beginPath(),ctx.ellipse(-2,0,24,18,0,0,7),ctx.fill();
-    ctx.strokeStyle="rgba(217,249,157,.45)",ctx.lineWidth=1.5;
-    ctx.beginPath(),ctx.ellipse(-2,0,12,9,0,0,7),ctx.stroke();
-    ctx.fillStyle="#111827",ctx.beginPath(),ctx.arc(30,-2.6,1.8,0,7),ctx.arc(30,2.6,1.8,0,7),ctx.fill();
-  }else if(id==="o_duck"){
-    const bob=Math.sin(t*3.5)*2;
-    // Mom duck
-    ctx.save(),ctx.translate(10,bob);
-    ctx.fillStyle="#fef3c7",ctx.beginPath(),ctx.ellipse(0,6,20,11,0,0,7),ctx.fill();
-    ctx.fillStyle="#a16207",ctx.beginPath(),ctx.ellipse(-2,3,13,6.5,-.1,0,7),ctx.fill();
-    ctx.fillStyle="#047857",ctx.beginPath(),ctx.arc(14,-8,9,0,7),ctx.fill();
-    ctx.fillStyle="#f59e0b",ctx.beginPath(),ctx.moveTo(21,-9),ctx.lineTo(31,-6),ctx.lineTo(21,-3),ctx.closePath(),ctx.fill();
-    ctx.fillStyle="#fff",ctx.beginPath(),ctx.arc(16,-10,2,0,7),ctx.fill();
-    ctx.fillStyle="#111",ctx.beginPath(),ctx.arc(16.6,-10,1.1,0,7),ctx.fill(),ctx.restore();
-    // 2 ducklings
-    [-16,-30].forEach((ox,i)=>{
-      ctx.save(),ctx.translate(ox,8+Math.sin(t*4+i)*2);
-      ctx.fillStyle="#fde047",ctx.beginPath(),ctx.ellipse(0,4,8,5,0,0,7),ctx.arc(6,-3,4.8,0,7),ctx.fill();
-      ctx.fillStyle="#f97316",ctx.beginPath(),ctx.moveTo(10,-4),ctx.lineTo(14,-2.5),ctx.lineTo(10,-1),ctx.closePath(),ctx.fill();
-      ctx.fillStyle="#111",ctx.beginPath(),ctx.arc(7,-4,1,0,7),ctx.fill(),ctx.restore();
-    });
-  }else if(id==="o_dragonfly"){
-    ctx.translate(0,Math.sin(t*6)*4);
-    const fl=Math.sin(t*30)*.18;
-    ctx.fillStyle="rgba(215,252,255,.72)",ctx.strokeStyle="rgba(103,232,249,.8)",ctx.lineWidth=1;
-    [[-10,-9,-1.1],[10,-9,1.1],[-8,9,-2],[8,9,2]].forEach(([wx,wy,ang])=>{
-      ctx.save(),ctx.rotate(ang*(0.8+fl*0.3)),ctx.beginPath(),ctx.ellipse(14,0,18,5,0,0,7),ctx.fill(),ctx.stroke(),ctx.restore();
-    });
-    ctx.fillStyle="#0891b2",ctx.beginPath(),ctx.ellipse(-16,0,18,3,0,0,7),ctx.fill();
-    ctx.fillStyle="#22d3ee",ctx.beginPath(),ctx.ellipse(6,0,11,5.5,0,0,7),ctx.fill();
-    ctx.fillStyle="#fef08a",ctx.beginPath(),ctx.arc(17,-2.5,3,0,7),ctx.arc(17,2.5,3,0,7),ctx.fill();
-  }else if(id==="o_butterfly"){
-    const flap=.55+.45*Math.abs(Math.sin(t*7.5));
-    ctx.translate(0,Math.sin(t*3.2)*5);
-    [-1,1].forEach(dir=>{
-      ctx.save(),ctx.scale(dir*flap,1);
-      ctx.fillStyle="#f472b6",ctx.beginPath(),ctx.ellipse(16,-10,18,12,-.35,0,7),ctx.fill();
-      ctx.fillStyle="#c084fc",ctx.beginPath(),ctx.ellipse(13,9,13,9,.3,0,7),ctx.fill();
-      ctx.fillStyle="#fef08a",ctx.beginPath(),ctx.arc(18,-10,4.5,0,7),ctx.arc(14,9,3,0,7),ctx.fill();
-      ctx.restore();
-    });
-    ctx.fillStyle="#3b0764",ctx.beginPath(),ctx.ellipse(0,0,3,15,0,0,7),ctx.fill();
-    ctx.strokeStyle="#3b0764",ctx.lineWidth=1.4;
-    ctx.beginPath(),ctx.moveTo(-1,-13),ctx.quadraticCurveTo(-7,-22,-10,-20),ctx.moveTo(1,-13),ctx.quadraticCurveTo(7,-22,10,-20),ctx.stroke();
-  }else if(id==="o_firefly"){
-    const pulse=.75+.25*Math.sin(t*5);
-    ctx.translate(0,Math.sin(t*2.8)*5);
-    const gl=ctx.createRadialGradient(-8,4,2,-8,4,34*pulse);
-    gl.addColorStop(0,"rgba(255,244,140,.95)"),gl.addColorStop(.4,"rgba(250,204,21,.45)"),gl.addColorStop(1,"rgba(250,204,21,0)");
-    ctx.fillStyle=gl,ctx.beginPath(),ctx.arc(-8,4,34*pulse,0,7),ctx.fill();
-    ctx.fillStyle="rgba(220,248,255,.55)",ctx.beginPath(),ctx.ellipse(2,-12,13,5,-.4+Math.sin(t*22)*.25,0,7),ctx.ellipse(-6,-11,11,4.5,.45-Math.sin(t*22)*.25,0,7),ctx.fill();
-    ctx.fillStyle="#1e293b",ctx.beginPath(),ctx.ellipse(4,0,13,6,0,0,7),ctx.fill();
-    ctx.fillStyle="#fef08a",ctx.beginPath(),ctx.ellipse(-9,2,8.5,6.5,0,0,7),ctx.fill();
-  }else if(id==="o_strider"){
-    ctx.strokeStyle="rgba(215,252,255,.5)",ctx.lineWidth=1.3;
-    [[-24,-10],[24,-10],[-20,16],[20,16]].forEach(([rx,ry])=>{ctx.beginPath(),ctx.ellipse(rx,ry,7+Math.sin(t*4)*2,3,0,0,7),ctx.stroke()});
-    ctx.strokeStyle="#0f172a",ctx.lineWidth=2;
-    ctx.beginPath(),ctx.moveTo(-6,0),ctx.lineTo(-24,-10),ctx.moveTo(6,0),ctx.lineTo(24,-10),ctx.moveTo(-5,2),ctx.lineTo(-20,16),ctx.moveTo(5,2),ctx.lineTo(20,16),ctx.moveTo(-3,-4),ctx.lineTo(-10,-14),ctx.moveTo(3,-4),ctx.lineTo(10,-14),ctx.stroke();
-    ctx.fillStyle="#1e293b",ctx.beginPath(),ctx.ellipse(0,0,14,4.2,0,0,7),ctx.fill();
-    ctx.fillStyle="#38bdf8",ctx.beginPath(),ctx.arc(10,-1,1.6,0,7),ctx.fill();
-  }else if(id==="o_log"){
-    const L=32,h=11;
-    ctx.fillStyle="rgba(0,25,35,.3)",ctx.beginPath(),ctx.ellipse(0,h+2,L+2,6,0,0,7),ctx.fill();
-    const lg=ctx.createLinearGradient(0,-h,0,h);
-    lg.addColorStop(0,"#b07d4e"),lg.addColorStop(.35,"#8a5a33"),lg.addColorStop(1,"#3a210f");
-    ctx.fillStyle=lg,ctx.beginPath(),ctx.moveTo(-L,-h),ctx.lineTo(L,-h),ctx.ellipse(L,0,6,h,0,-1.57,1.57),ctx.lineTo(-L,h),ctx.ellipse(-L,0,6,h,0,1.57,4.71),ctx.fill();
-    ctx.fillStyle="#d4a373",ctx.beginPath(),ctx.ellipse(-L,0,5.5,h-1,0,0,7),ctx.fill();
-    ctx.strokeStyle="#5c3718",ctx.lineWidth=1.2,ctx.beginPath(),ctx.ellipse(-L,0,3,6,0,0,7),ctx.stroke();
-    ctx.fillStyle="#65a30d",ctx.beginPath(),ctx.ellipse(-6,-h+1,9,3.5,0,0,7),ctx.ellipse(14,-h+2,6,2.5,0,0,7),ctx.fill();
-  }else if(id==="o_whirl"){
-    ctx.scale(1,.58);
-    const rg=ctx.createRadialGradient(0,0,3,0,0,40);
-    rg.addColorStop(0,"#00101d"),rg.addColorStop(.32,"#033452"),rg.addColorStop(.72,"rgba(34,211,238,.78)"),rg.addColorStop(1,"rgba(140,240,255,0)");
-    ctx.fillStyle=rg,ctx.beginPath(),ctx.arc(0,0,40,0,7),ctx.fill();
-    for(let i=0;i<5;i++){
-      const r=34-i*6,ang=t*(2.2+i*.3)+i*1.2;
-      ctx.strokeStyle=i%2?"rgba(180,250,255,.72)":"rgba(10,60,92,.7)",ctx.lineWidth=2.6-i*.25;
-      ctx.beginPath(),ctx.arc(0,0,r,ang,ang+Math.PI*1.35),ctx.stroke();
-    }
+    ctx.scale(k,k);
+    FT.drawFish(4,0,-.12+Math.sin(t*2.6)*.1,1,ctx);
+  }else if(id==="o_dolphin"&&R){
+    ctx.translate(0,Math.sin(t*2.8)*3*k);
+    ctx.rotate(-.16+Math.sin(t*2.8)*.08);
+    const sc=k*.5;
+    ctx.scale(sc,sc);
+    ctx.drawImage(R.dolphSp,-100,-48);
+  }else if(id==="o_turtle"&&R){
+    ctx.translate(-2*k,4*k);
+    ctx.scale(k*1.65,k*1.65);
+    R.drawTurtle(ctx,t);
+  }else if(id==="o_duck"&&R){
+    ctx.translate(4*k,6*k);
+    ctx.scale(k*1.38,k*1.38);
+    R.drawDuck(ctx,t);
+  }else if(id==="o_dragonfly"&&R){
+    ctx.scale(k*2.3,k*2.3);
+    R.drawDragonfly(ctx,t);
+  }else if(id==="o_butterfly"&&R){
+    ctx.scale(k*2.25,k*2.25);
+    R.drawButterfly(ctx,t);
+  }else if(id==="o_firefly"&&R){
+    ctx.scale(k*2.05,k*2.05);
+    R.drawFirefly(ctx,t);
+  }else if(id==="o_strider"&&R){
+    ctx.translate(0,2*k);
+    ctx.scale(k*2.85,k*2.85);
+    R.drawStrider(ctx,t);
+  }else if(id==="o_log"&&R){
+    ctx.scale(k*1.25,k*1.25);
+    R.drawLog(ctx,32);
+  }else if(id==="o_whirl"&&R){
+    ctx.scale(k*.92,k*.92);
+    R.drawWhirl(ctx,t,0);
   }
 };
 
@@ -1885,15 +1787,23 @@ const drawPreviewEntity=(ctx,id,w,h,known,t)=>{
   else if(id==="c_mini_serpent")drawMiniSerpent(cx-18,cy+2,19,t,Math.sin(t*3)>.3);
   else if(id==="c_mini_angler")drawMiniAngler(cx+6,cy+4,24,t,Math.sin(t*2.4)>.2?.9:0);
   else if(id==="c_jelly"){
-    ctx.translate(cx,cy-6);const p=Math.sin(t*3.5);ctx.scale(1+p*.08,1-p*.08);
-    for(let i=-3;i<=3;i++)path("rgba(155,215,255,.65)",2,i*7,8,i*9+Math.sin(t*3+i)*8,30,i*5,52);
-    ell(0,0,26,22,"rgba(150,210,255,.82)"),ell(-6,-6,8,6,"rgba(255,255,255,.55)");
+    if(window.LL_RENDER&&window.LL_RENDER.drawJelly){
+      const sc=Math.min(w,h)/112;
+      ctx.translate(cx,cy-4*sc),ctx.scale(sc,sc);
+      window.LL_RENDER.drawJelly(ctx,t,0.1);
+    }
   }else if(id==="c_clown"){
-    ctx.translate(cx,cy),ctx.scale(2.1,2.1);
-    ell(-16,Math.sin(t*8)*2,9,7,"#e85b18"),ell(0,0,16,9,"#f76714"),ctx.fillStyle="#fffaf2",ctx.fillRect(-5,-8,4,16),ctx.fillRect(5,-7,3.5,14),ell(10,-2,2.2,2.2,"#fff"),ell(10.5,-2,1.2,1.2,"#081018");
+    if(window.LL_RENDER&&window.LL_RENDER.drawSeaClown){
+      const sc=Math.min(w,h)/66;
+      ctx.translate(cx,cy),ctx.scale(sc,sc);
+      window.LL_RENDER.drawSeaClown(ctx,t);
+    }
   }else if(id==="c_tang"){
-    ctx.translate(cx,cy),ctx.scale(2.1,2.1);
-    ell(-16,Math.sin(t*8)*2,9,7,"#ffd836"),ell(0,0,16,9.5,"#1a54d1"),ctx.strokeStyle="#0c1f4f",ctx.lineWidth=2.5,ctx.beginPath(),ctx.moveTo(-10,-2),ctx.quadraticCurveTo(0,-8,9,-1),ctx.stroke(),ell(10,-2,2.2,2.2,"#fff7c8"),ell(10.5,-2,1.2,1.2,"#081018");
+    if(window.LL_RENDER&&window.LL_RENDER.drawSeaTang){
+      const sc=Math.min(w,h)/66;
+      ctx.translate(cx,cy),ctx.scale(sc,sc);
+      window.LL_RENDER.drawSeaTang(ctx,t);
+    }
   }
   ctx.restore();
   if(!known){
@@ -2040,4 +1950,69 @@ setTimeout(()=>{
   updateCodexBadge();
   setInterval(()=>{if(typeof st!=="undefined"&&st!=="dive")syncOverworldCodex()},2500);
 },0);
+})();
+
+/* ===== v3.94 fixes ===== */
+(()=>{
+const css=document.createElement("style");css.textContent=`
+#bw{pointer-events:none!important;cursor:default!important}
+#str-ov .card{width:min(94vw,580px)!important;max-width:580px!important;max-height:96dvh!important;padding:24px 18px 30px!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none}
+#str-ov .card::-webkit-scrollbar{display:none}
+#str-ov #str-days{flex:none!important;overflow:visible!important;padding:6px!important}
+#str-ov #str-ok{flex:none;margin:12px auto 4px}
+@media(max-height:520px){#str-ov .card{padding:10px 14px 16px!important}#str-ov h1{font-size:19px!important}#str-ov p{font-size:12px;margin:0!important}}
+/* #mdock layout handled cleanly in game.css v4.0 */
+#shop-drawer.solo #mtabs,#shop-drawer:not(.solo) #tb3,#shop-drawer:not(.solo) #tb4{display:none!important}
+/* #s-lang layout handled cleanly in game.css v4.0 */
+@media(hover:none) and (pointer:coarse){#s-key{display:none!important}}`;
+document.head.appendChild(css);
+
+const w=$("bw");w.onclick=null;w.tabIndex=-1;w.removeAttribute("title");
+
+const drawer=$("shop-drawer"),title=drawer.querySelector(".shop-title"),shopTitle=title.innerHTML;
+const open=(tab,html)=>{openShop();setTab(tab);if(tab===4)FT.albUI();drawer.classList.toggle("solo",tab>2);title.innerHTML=html};
+$("dock-shop").onclick=()=>open(0,shopTitle);
+[["badges","\u{1F3C5}","Badges",3],["album","\u{1F4F8}","Album",4]].forEach(([id,e,label,tab])=>{
+  const b=document.createElement("button");b.type="button";b.className="dock-btn";b.id="dock-"+id;
+  b.innerHTML='<span class="di">'+icoSVG(e)+"</span><span>"+label+"</span>";
+  b.onclick=()=>open(tab,icoSVG(e)+" "+label);
+  $("dock-codex").before(b);
+});
+
+const desktop=matchMedia("(hover:hover) and (pointer:fine)").matches;
+const keyName=c=>c?c.replace(/^Key|^Digit/,""):"not set";
+const show=TUT.show;
+TUT.show=function(){show.call(this);if(desktop&&this.step===0)$("tut-txt").insertAdjacentHTML("beforeend","<br><small>On PC: click, or press Space, Enter or \u2191"+(S.jumpKey?" or "+keyName(S.jumpKey):"")+" to jump.</small>")};
+
+const keyGrp=document.createElement("div");keyGrp.className="set-grp set-grp-full set-grp-key";
+const keySec=document.createElement("div");keySec.className="set-sec";keySec.textContent="Controls";
+const row=document.createElement("button");row.type="button";row.className="ch set-row";row.id="s-key";
+const kIcon='<span class="sr-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/></svg></span>';
+const label=(prompt)=>{
+  const val=prompt?"Press key…":(S.jumpKey?keyName(S.jumpKey):"Not set");
+  const sub=prompt?"Esc cancels · Backspace clears":"Click to rebind · Space, Enter or ↑ also jump";
+  row.classList.toggle("is-listening",!!prompt);
+  row.innerHTML=kIcon+'<span class="sr-tx"><span class="sr-lbl">Jump Key</span><span class="sr-sub">'+sub+'</span></span><span class="sr-badge">'+val+'</span>';
+};
+keyGrp.append(keySec,row);
+$("s-lang").closest(".set-grp").after(keyGrp);
+label(false);
+let waiting=false;
+row.onclick=()=>{au();waiting=!waiting;label(waiting);row.blur()};
+window.addEventListener("keydown",e=>{
+  if(!waiting)return;
+  e.preventDefault();e.stopImmediatePropagation();waiting=false;
+  if(e.code==="Backspace")S.jumpKey="";
+  else if(!["Escape","Tab"].includes(e.code))S.jumpKey=e.code;
+  save();label(false);
+},true);
+$("st-ok").addEventListener("click",()=>{waiting=false;label(false)});
+
+const icons=()=>{
+  const tw=document.createTreeWalker($("set-ov"),NodeFilter.SHOW_TEXT),list=[];
+  while(tw.nextNode())if(!tw.currentNode.parentElement.closest("svg")&&tw.currentNode.nodeValue.match(ANY_EMOJI))list.push(tw.currentNode);
+  list.forEach(n=>{const s=document.createElement("span");s.textContent=n.nodeValue;s.innerHTML=s.innerHTML.replace(ANY_EMOJI,m=>icoSVG(m.startsWith("\u{1F3B5}")?"\u266A":m));n.replaceWith(...s.childNodes)});
+};
+new MutationObserver(icons).observe($("set-ov"),{childList:true,subtree:true});
+icons();
 })();
